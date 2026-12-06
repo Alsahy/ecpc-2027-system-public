@@ -22,8 +22,9 @@ This repository is a curated portfolio snapshot. Preview pages use fictional sam
 
 - [Trainee dashboard](./demo.html?preview=trainee)
 - [Team workspace](./team.html?preview=design)
+- [Coach dashboard](./coach-preview.html)
 
-The production system includes a coach dashboard, but the original authenticated coach page is intentionally kept in the private repository. The public landing page explains its capabilities; a dedicated fictional-data preview can be added separately.
+The production system includes a coach dashboard. The public [coach preview](./coach-preview.html) is a separate, fictional-data implementation of its main monitoring and review workflows; the original authenticated coach page remains in the private repository.
 
 ## Architecture and documentation
 
