@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ECPC 2027 is a competitive programming training coordination platform for trainees, teams, and coaches.">
+  <meta name="theme-color" content="#101827">
+  <title>ECPC 2027 | Training Coordination Platform</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#101827;--panel:#172235;--panel2:#1c2a40;--line:#2b3a50;--text:#f4f6fa;--muted:#a9b5c6;--yellow:#ffc300;--blue:#69a9ff;--green:#5bd6a0;--red:#ff7777}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#24344e 0,transparent 40%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans Arabic",sans-serif;line-height:1.65}
+    a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.brand img{width:38px;height:38px}.nav-links{display:flex;gap:22px;color:var(--muted);font-size:.9rem}.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--yellow)}
+    .hero{padding:88px 0 70px;display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center}.eyebrow{color:var(--yellow);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.04;letter-spacing:-.055em;margin:18px 0}.hero h1 span{color:var(--yellow)}.lead{font-size:1.1rem;color:#c2ccda;max-width:690px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:800;border:1px solid var(--line);transition:.2s}.btn.primary{background:var(--yellow);color:#182234;border-color:var(--yellow)}.btn.secondary{background:#ffffff08}.btn:hover{transform:translateY(-2px)}.hero-card{background:linear-gradient(150deg,#1d2d45,#141f31);border:1px solid #ffffff1a;border-radius:20px;padding:24px;box-shadow:0 24px 70px #0005}.hero-card .stat{padding:15px 0;border-bottom:1px solid #ffffff16}.hero-card .stat:last-child{border:0}.stat strong{display:block;font-size:1.45rem}.stat small{color:var(--muted)}
+    section{padding:54px 0}.section-head{max-width:700px;margin-bottom:28px}.section-head h2{font-size:2rem;letter-spacing:-.035em;margin:8px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(160deg,var(--panel),#141f30);border:1px solid var(--line);border-radius:15px;padding:21px}.card .icon{font-size:1.5rem}.card h3{margin:10px 0 7px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.93rem}.role{border-top:3px solid var(--yellow)}.role.trainee{border-color:var(--blue)}.role.team{border-color:var(--green)}.role.coach{border-color:var(--yellow)}
+    .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}.step{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;position:relative}.step b{display:block;color:var(--yellow);font-size:.75rem;letter-spacing:.1em}.step strong{display:block;margin:7px 0}.step p{margin:0;color:var(--muted);font-size:.88rem}.step:not(:last-child):after{content:"→";position:absolute;right:-17px;top:40%;color:var(--yellow);font-size:1.3rem;z-index:2}
+    .previews{display:grid;grid-template-columns:1fr 1fr;gap:18px}.preview{display:flex;flex-direction:column;min-height:230px}.preview .tag{color:var(--green);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em}.preview h3{font-size:1.35rem;margin:8px 0}.preview p{color:var(--muted);flex:1}.preview .btn{align-self:flex-start}.notice{border:1px solid #ffc30055;background:#ffc3000d;border-radius:12px;padding:16px 18px;color:#e9dfbf;margin-top:18px;font-size:.92rem}.notice strong{color:var(--yellow)}
+    .architecture{display:grid;grid-template-columns:1fr 1fr;gap:16px}.architecture .card{min-height:150px}.architecture code{color:#b8d5ff;font-size:.85rem}.boundary{border:1px solid #5bd6a055;background:#5bd6a00b;border-radius:14px;padding:20px;margin-top:20px}.boundary h3{margin:0 0 8px;color:var(--green)}.boundary p{margin:0;color:var(--muted)}
+    footer{border-top:1px solid #ffffff18;padding:26px 0 36px;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-links{display:flex;gap:18px}.footer-links a{color:var(--muted)}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:60px 0}.hero-card{max-width:520px}.grid{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}.step:nth-child(2):after{display:none}.architecture{grid-template-columns:1fr}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.nav{height:64px}.nav-links{gap:12px;font-size:.78rem}.nav-links a:nth-child(2){display:none}.hero h1{font-size:2.8rem}.grid,.previews,.flow{grid-template-columns:1fr}.step:after{display:none!important}section{padding:38px 0}.actions .btn{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="./index.html"><img src="./favicon.svg" alt=""><span>ECPC 2027</span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#architecture">Architecture</a><a href="#previews">Previews</a><a href="https://github.com/Alsahy/ecpc-2027-system-public" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Competitive Programming · Training Operations</div>
+        <h1>Training teams.<br><span>Tracking progress.</span></h1>
+        <p class="lead">ECPC 2027 is a training coordination platform built to help competitive programming trainees, teams, and coaches organize practice, follow progress, and keep individual and shared responsibilities visible.</p>
+        <div class="actions">
+          <a class="btn primary" href="#previews">Explore interactive previews <span>↗</span></a>
+          <a class="btn secondary" href="https://github.com/Alsahy/ecpc-2027-system-public" target="_blank" rel="noopener">View public repository</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Platform at a glance">
+        <div class="eyebrow">One workspace · Three perspectives</div>
+        <div class="stat"><strong>Trainee workspace</strong><small>Personal tasks, deadlines, activity and progress</small></div>
+        <div class="stat"><strong>Team workspace</strong><small>Shared tasks, team resources and coordination</small></div>
+        <div class="stat"><strong>Coach dashboard</strong><small>Cross-team monitoring and follow-up workflows</small></div>
+      </aside>
+    </div>
+
+    <section id="platform" class="wrap">
+      <div class="section-head"><div class="eyebrow">Platform capabilities</div><h2>Designed around the training workflow</h2><p>The system separates personal execution from team commitments, while giving coaches a consolidated view of progress and follow-up needs.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icon">🎯</div><h3>Individual task tracking</h3><p>Assign practice tasks to a trainee, set priorities and deadlines, attach useful references, and track completion.</p></article>
+        <article class="card"><div class="icon">👥</div><h3>Shared team tasks</h3><p>Represent team-level work once, with a shared completion state instead of duplicating the same task for every member.</p></article>
+        <article class="card"><div class="icon">📈</div><h3>Progress visibility</h3><p>Surface pending and overdue work alongside Codeforces activity indicators such as daily solving and streaks.</p></article>
+        <article class="card"><div class="icon">🔗</div><h3>Team resources</h3><p>Keep useful links and training resources organized and accessible from the team workspace.</p></article>
+        <article class="card"><div class="icon">🗓️</div><h3>Excuse records</h3><p>Allow trainees to record an absence reason and give coaches a way to review records over a selected period.</p></article>
+        <article class="card"><div class="icon">💬</div><h3>Communication workflows</h3><p>Support lightweight encouragement nudges and coach review of generated progress summaries before dispatch.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">Role-based experience</div><h2>Different views for different responsibilities</h2></div>
+      <div class="grid">
+        <article class="card role trainee"><div class="icon">🧑‍💻</div><h3>Trainee dashboard</h3><p>Personal activity, assigned tasks, shared team tasks, completed work, and excuse submission.</p></article>
+        <article class="card role team"><div class="icon">🤝</div><h3>Team workspace</h3><p>Team members, shared tasks, pinned resources, and a common view of the team's training commitments.</p></article>
+        <article class="card role coach"><div class="icon">🧭</div><h3>Coach dashboard</h3><p>Cross-team and member overview, overdue work, activity refresh, excuse review, encouragement, and digest approval.</p></article>
+      </div>
+    </section>
+
+    <section id="architecture" class="wrap">
+      <div class="section-head"><div class="eyebrow">How it works</div><h2>A clear separation of responsibilities</h2><p>The production system combines browser interfaces, authenticated application endpoints, external data services, and scheduled workflows.</p></div>
+      <div class="flow">
+        <div class="step"><b>01 · INTERFACE</b><strong>Role-based pages</strong><p>Trainees, teams, and coaches interact through focused dashboards.</p></div>
+        <div class="step"><b>02 · APPLICATION</b><strong>Authenticated API</strong><p>Server-side endpoints validate identity and permissions before operations.</p></div>
+        <div class="step"><b>03 · DATA</b><strong>Workspace + session store</strong><p>Notion holds operational training records; Redis supports session and transient state.</p></div>
+        <div class="step"><b>04 · AUTOMATION</b><strong>External services</strong><p>Codeforces activity and scheduled communication/report workflows support follow-up.</p></div>
+      </div>
+      <div class="architecture" style="margin-top:18px">
+        <article class="card"><h3>Authentication & access</h3><p>Google sign-in is verified server-side. Role-aware authorization separates coach capabilities from trainee access.</p></article>
+        <article class="card"><h3>Data & integrations</h3><p>Notion is used for structured training records, while Codeforces activity enriches progress tracking.</p></article>
+        <article class="card"><h3>Application services</h3><p>Python serverless API handlers process dashboard reads, task operations, team resources, and review actions.</p></article>
+        <article class="card"><h3>Automation & messaging</h3><p>Scheduled GitHub Actions support synchronization and reporting workflows, with Telegram used for operational notifications.</p></article>
+      </div>
+      <div class="boundary"><h3>Production and portfolio are intentionally separated</h3><p>The live application runs from a private repository. This public repository is a curated portfolio snapshot containing static, fictional-data previews and documentation. It does not expose production credentials, trainee records, private database identifiers, or operational deployment configuration.</p></div>
+    </section>
+
+    <section id="previews" class="wrap">
+      <div class="section-head"><div class="eyebrow">Try the interface</div><h2>Interactive previews</h2><p>Explore the public UI using fictional sample data. No account or connection to the production backend is required.</p></div>
+      <div class="previews">
+        <article class="card preview"><div class="tag">Available preview</div><h3>Trainee dashboard</h3><p>Explore personal tasks, shared team work, activity, archive, filters, and the trainee navigation experience.</p><a class="btn primary" href="./demo.html?preview=trainee">Open trainee preview ↗</a></article>
+        <article class="card preview"><div class="tag">Available preview</div><h3>Team workspace</h3><p>Explore the team layout, member cards, shared tasks, resource links, and team navigation using sample data.</p><a class="btn primary" href="./team.html?preview=design">Open team preview ↗</a></article>
+      </div>
+      <div class="notice"><strong>Coach dashboard:</strong> The production system includes a dedicated coach dashboard. It is not currently included as a public interactive preview because its original page is part of the private application. The capabilities are documented above; a separate fictional-data coach preview can be prepared without exposing the private route or connecting to production.</div>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">Project documentation</div><h2>Go beyond the screenshots</h2><p>Read the public architecture overview for the system boundaries, core flows, data responsibilities, and preview limitations.</p><div class="actions"><a class="btn secondary" href="./docs/architecture.md">Read architecture overview ↗</a><a class="btn secondary" href="./README.md">Repository README ↗</a></div></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>ECPC 2027 · Training Coordination Platform</span><div class="footer-links"><a href="https://github.com/Alsahy/ecpc-2027-system-public" target="_blank" rel="noopener">GitHub</a><a href="./SECURITY.md">Security</a></div></footer>
+</body>
+</html>
