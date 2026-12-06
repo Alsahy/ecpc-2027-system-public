@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="redArc" x1="8" y1="10" x2="18" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff8290"/><stop offset=".48" stop-color="#f33e55"/><stop offset="1" stop-color="#c9274b"/>
+    </linearGradient>
+    <linearGradient id="blueArc" x1="46" y1="10" x2="56" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82ceff"/><stop offset=".5" stop-color="#318df2"/><stop offset="1" stop-color="#1760cf"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="20" y1="18" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff4b5"/><stop offset=".32" stop-color="#ffd84d"/><stop offset=".72" stop-color="#f5b900"/><stop offset="1" stop-color="#d98a00"/>
+    </linearGradient>
+    <linearGradient id="goldHighlight" x1="22" y1="19" x2="42" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffbe0" stop-opacity=".72"/><stop offset="1" stop-color="#fff8cf" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.05" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.95 0 1 0 0 0.58 0 0 1 0 0.04 0 0 0 .27 0" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#071332"/>
+  <path d="M17 10C12.5 14.5 10 20 10 26V38C10 44 12.5 49.5 17 54"
+        fill="none" stroke="url(#redArc)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M47 10C51.5 14.5 54 20 54 26V38C54 44 51.5 49.5 47 54"
+        fill="none" stroke="url(#blueArc)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="5.1"
+     stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)">
+    <path d="M27.5 20.5L22.5 43.5"/>
+    <path d="M27.5 20.5H42"/>
+    <path d="M25 32H39.5"/>
+    <path d="M22.5 43.5H37"/>
+  </g>
+  <g fill="none" stroke="url(#goldHighlight)" stroke-width="1.0"
+     stroke-linecap="round" opacity=".58">
+    <path d="M27.4 19L23.2 38.2"/>
+    <path d="M29 19.5H40.2"/>
+  </g>
+</svg>

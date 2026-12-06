@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <title>ECPC 2027 | مساحة الفريق المشتركة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem("ecpc-theme"); } catch (_) {}
+      document.documentElement.dataset.theme = saved === "light" || saved === "dark"
+        ? saved
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-navy: #0b1220;
+      --card-navy: #111c2e;
+      --subcard-navy: #0b1526;
+      --card-border: #29384f;
+      --cyan-primary: #FFC300;
+      --cyan-glow: #ffd95a;
+      --text-main: #e5eaf2;
+      --text-muted: #a8b3c7;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --info: #38bdf8;
+      --info-bg: rgba(56, 189, 248, 0.14);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { color-scheme: dark; }
+    html[data-theme="light"] { color-scheme: light; }
+
+    body {
+      font-family: 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-navy);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 0 0 36px;
+      line-height: 1.65;
+      transition: background-color .2s ease, color .2s ease;
+    }
+
+    .page-wrap { max-width: 1280px; width: min(94%, 1280px); margin: 0 auto; }
+    .team-workspace-layout { display:grid; grid-template-columns:230px minmax(0,1fr); gap:18px; align-items:start; }
+    .team-dashboard-nav { position:sticky; top:18px; display:grid; gap:8px; padding:12px; border:1px solid var(--card-border); border-radius:16px; background:var(--card-navy); box-shadow:0 8px 24px #15213a0a; }
+    .team-dashboard-nav-heading { padding:4px 10px 9px; color:var(--text-muted); font-size:12px; font-weight:800; border-bottom:1px solid var(--card-border); margin-bottom:3px; }
+    .team-dashboard-nav-item { display:flex; align-items:center; gap:11px; width:100%; min-height:48px; padding:10px 13px; border:1px solid transparent; border-radius:11px; background:transparent; color:var(--text-muted); text-align:right; font:inherit; font-size:.86rem; font-weight:700; cursor:pointer; transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease; }
+    .team-dashboard-nav-item span:first-child { display:grid; place-items:center; width:29px; height:29px; flex:0 0 auto; border-radius:9px; background:rgba(255,195,0,.14); color:var(--cyan-glow); font-size:17px; }
+    .team-dashboard-nav-item:hover { background:rgba(127,140,160,.12); color:var(--text-main); transform:translateX(-2px); }
+    .team-dashboard-nav-item.active { background:#1A2238; color:#fff; border-color:#1A2238; box-shadow:0 6px 16px #1a223826; }
+    .team-dashboard-nav-item.active span:first-child { background:#FFC300; color:#1A2238; }
+    .team-dashboard-content { min-width:0; }
+    html[data-theme="light"] .team-dashboard-nav { background:#fff; border-color:#e1e6ef; box-shadow:0 8px 24px #15213a0a; }
+    html[data-theme="light"] .team-dashboard-nav-heading { color:#7c8495; border-color:#e7eaf0; }
+    html[data-theme="light"] .team-dashboard-nav-item { color:#7c8495; }
+    html[data-theme="light"] .team-dashboard-nav-item span:first-child { background:#eef1f6; color:#1A2238; }
+    html[data-theme="light"] .team-dashboard-nav-item:hover { background:#f6f7fa; color:#1A2238; }
+    html[data-theme="light"] .team-dashboard-nav-item.active { background:#1A2238; color:#fff; border-color:#1A2238; }
+    html[data-theme="dark"] .team-dashboard-nav-item.active { background:#26334e; border-color:#52617a; color:#fff; }
+    .team-section-anchor { scroll-margin-top:22px; }
+
+    .site-header { background:#1A2238; color:#fff; border-bottom:1px solid #ffffff18; box-shadow:0 8px 24px #0002; margin-bottom:26px; }
+    .site-header-inner { width:min(94%,1280px); min-height:76px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .site-brand { display:flex; align-items:center; gap:12px; min-width:0; }
+    .site-brand img { width:42px; height:42px; border-radius:11px; box-shadow:0 4px 14px #0004; flex:0 0 auto; }
+    .site-brand-copy { min-width:0; }
+    .site-brand-title { color:#fff; font-size:1rem; font-weight:800; line-height:1.35; }
+    .site-brand-subtitle { color:#c6ccda; font-size:.76rem; margin-top:2px; }
+    .theme-toggle { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:7px 12px; border:1px solid #ffffff45; border-radius:10px; background:#ffffff12; color:#fff; font:inherit; font-size:.8rem; font-weight:700; cursor:pointer; }
+    .theme-toggle:hover { background:#ffffff22; border-color:#FFC300; }
+    .header-actions { display:flex; align-items:center; justify-content:flex-end; gap:9px; flex-wrap:wrap; }
+    .individual-link {
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      min-height:40px; padding:7px 12px; border:1px solid #FFC300;
+      border-radius:10px; background:#FFC300; color:#1A2238;
+      text-decoration:none; font:inherit; font-size:.8rem; font-weight:800;
+      white-space:nowrap; transition:transform .15s ease, background .15s ease;
+    }
+    .individual-link:hover { background:#ffd54a; transform:translateY(-1px); }
+
+    html[data-theme="light"] {
+      --bg-navy:#f3f5f9; --card-navy:#fff; --subcard-navy:#f7f8fb;
+      --card-border:#e1e6ef; --cyan-primary:#d6a300; --cyan-glow:#8a6500;
+      --text-main:#20283a; --text-muted:#64748b;
+    }
+    html[data-theme="light"] body { background:var(--bg-navy); color:var(--text-main); }
+    html[data-theme="light"] .team-hero,
+    html[data-theme="light"] .pinned-section,
+    html[data-theme="light"] .member-card,
+    html[data-theme="light"] .team-selector-box,
+    html[data-theme="light"] .state-box,
+    html[data-theme="light"] .modal-card {
+      background:#fff; border-color:var(--card-border); color:var(--text-main); box-shadow:0 8px 24px #15213a0a;
+    }
+    html[data-theme="light"] .team-hero { border-top-color:#FFC300; }
+    html[data-theme="light"] .team-name, html[data-theme="light"] .pinned-title,
+    html[data-theme="light"] .team-selector-box h2, html[data-theme="light"] .member-name { color:#1A2238; }
+    html[data-theme="light"] .plan-badge { background:#fff7dc; color:#805f00; border-color:#f0d77c; }
+    html[data-theme="light"] .hero-pill { background:#f7f8fb; border-color:#e1e6ef; }
+    html[data-theme="light"] .hero-pill-val { color:#8a6500; }
+    html[data-theme="light"] .link-group-details, html[data-theme="light"] .pinned-link-item,
+    html[data-theme="light"] .kpi-box, html[data-theme="light"] .team-pick-btn { background:#f7f8fb; border-color:#e1e6ef; color:#20283a; }
+    html[data-theme="light"] .task-item { background:#fff; border-color:#e7eaf0; color:#20283a; box-shadow:0 3px 10px #15213a08; }
+    html[data-theme="light"] .task-title { color:#1A2238; }
+    html[data-theme="light"] .badge-cat { background:#f0f2f6; color:#626b7c; }
+    html[data-theme="light"] .priority-urgent { background:#fff0f1; color:#DC3545; }
+    html[data-theme="light"] .priority-important,
+    html[data-theme="light"] .priority-maybe { background:#fff7dc; color:#946c00; }
+    html[data-theme="light"] .deadline-tag { display:inline-flex; align-items:center; border-radius:20px; padding:3px 9px; background:#f0f2f6; color:#626b7c; }
+    html[data-theme="light"] .deadline-tag.overdue { background:#fff0f1; color:#DC3545; }
+    html[data-theme="light"] .nudge-btn { background:#fff7dc; border-color:#f0d77c; color:#805f00; }
+    html[data-theme="light"] .nudge-btn:hover:not(:disabled) { background:#ffe9a3; border-color:#d6a300; }
+    html[data-theme="light"] .team-pick-btn:hover, html[data-theme="light"] .pinned-link-item:hover { border-color:#d6a300; color:#805f00; }
+    html[data-theme="light"] .badge-cat { background:#eef1f6; color:#526078; }
+    html[data-theme="light"] .priority-urgent { background:#fff0f1; color:#b42332; }
+    html[data-theme="light"] .priority-important { background:#fff7dc; color:#805f00; }
+    html[data-theme="light"] .priority-maybe { background:#fff7dc; color:#946c00; }
+    html[data-theme="light"] .form-field input { background:#fff; border-color:#cbd5e1; color:#20283a; }
+    html[data-theme="light"] .btn-secondary { color:#475569; border-color:#cbd5e1; }
+    html[data-theme="light"] .done-summary { color:#64748b; }
+    html[data-theme="light"] .done-details[open] .done-summary { color:#087443; }
+    html[data-theme="light"] .task-item.done { background:#f0faf4; }
+    html[data-theme="light"] .task-item.overdue { background:#fff7f7; }
+    html[data-theme="light"] .team-sub, html[data-theme="light"] .hero-pill-label,
+    html[data-theme="light"] .kpi-label, html[data-theme="light"] .progress-meta,
+    html[data-theme="light"] .tasks-section-title { color:#64748b; }
+
+    /* هيدر الفريق */
+    .team-hero {
+      background: linear-gradient(155deg, #1A2238 0%, #111c2e 100%);
+      border: 1px solid var(--card-border);
+      border-top: 3px solid #FFC300;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .team-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .team-brand-logo { width: 42px; height: 42px; flex: 0 0 auto; border-radius: 11px; box-shadow: 0 4px 14px #0004; }
+    .team-name { font-size: 1.45rem; font-weight: 800; color: var(--text-main); }
+    .plan-badge {
+      background: rgba(255, 195, 0, 0.12);
+      color: var(--cyan-glow);
+      border: 1px solid rgba(255, 195, 0, 0.3);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .team-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-pill {
+      background: rgba(7, 13, 25, 0.72);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 105px;
+    }
+    .hero-pill-label { display: block; font-size: 0.72rem; color: var(--text-muted); }
+    .hero-pill-val { font-size: 1.05rem; font-weight: 800; color: var(--cyan-glow); }
+    .hero-pill-val.ok { color: #6ee7b7; }
+    .hero-pill-val.warn { color: #fca5a5; }
+
+    /* قسم الروابط المثبتة (Toggle Lists) */
+    .pinned-section {
+      background: var(--card-navy);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .pinned-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pinned-title { font-size: 1.05rem; font-weight: 800; color: var(--text-main); }
+    .add-btn {
+      background: #FFC300;
+      border: 1px solid #d6a300;
+      color: #1A2238;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .add-btn:hover { background:#ffd54a; color:#1A2238; transform:translateY(-1px); }
+    .add-btn:disabled { opacity:.62; cursor:not-allowed; transform:none; }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .link-group-details {
+      background: var(--subcard-navy);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .link-group-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cyan-glow);
+      user-select: none;
+    }
+    .link-group-summary::-webkit-details-marker { display: none; }
+    .link-group-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 8px;
+    }
+    .pinned-link-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-navy);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease;
+    }
+    .pinned-link-item:hover { border-color: var(--cyan-primary); color: var(--cyan-glow); }
+    .pinned-link-by { font-size: 0.7rem; color: var(--text-muted); flex-shrink: 0; }
+
+    /* النافذة المنبثقة (Modal) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      background: var(--card-navy);
+      border: 1px solid var(--card-border);
+      border-top: 3px solid var(--cyan-primary);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+    }
+    .modal-card h3 { font-size: 1.1rem; margin-bottom: 14px; }
+    .form-field { margin-bottom: 12px; }
+    .form-field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; }
+    .form-field input {
+      width: 100%;
+      background: var(--subcard-navy);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .form-field input:focus { border-color: var(--cyan-primary); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* قائمة اختيار الفريق */
+    .team-selector-box { background:var(--card-navy); border:1px solid var(--card-border); border-radius:20px; padding:clamp(24px,5vw,38px); text-align:center; max-width:620px; margin:34px auto; box-shadow:0 12px 32px #0002; }
+    .team-selector-box h2 { font-size: 1.2rem; margin-bottom: 10px; }
+    .team-selector-box p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px; }
+    .team-links-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:11px; }
+    .team-pick-btn {
+      display:flex; align-items:center; justify-content:center; min-height:48px;
+      background:var(--subcard-navy); border:1px solid var(--card-border);
+      color:var(--text-main); text-decoration:none; padding:10px 16px; border-radius:12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .team-pick-btn:hover { border-color:var(--cyan-primary); color:var(--cyan-glow); transform:translateY(-1px); }
+
+    /* شبكة أعضاء الفريق */
+    .members-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .member-card {
+      background: var(--card-navy);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .member-card.has-overdue { border-top: 3px solid var(--danger); }
+    .member-card.all-good { border-top: 3px solid var(--success); }
+    .member-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .member-name { font-size: 1.1rem; font-weight: 800; color: var(--text-main); }
+    .cf-handle { display: inline-block; margin-top: 2px; font-size: 0.78rem; color: var(--cyan-glow); text-decoration: none; direction: ltr; }
+    .cf-handle:hover { text-decoration: underline; }
+    .member-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi-box { background: var(--subcard-navy); border: 1px solid var(--card-border); border-radius: 10px; padding: 7px 6px; text-align: center; }
+    .kpi-label { display: block; font-size: 0.68rem; color: var(--text-muted); }
+    .kpi-val { font-size: 0.88rem; font-weight: 800; }
+    .kpi-val.streak { color: var(--warning); }
+    .kpi-val.rate { color: #6ee7b7; }
+    .progress-wrap { display: flex; flex-direction: column; gap: 5px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); font-weight: 700; }
+    .progress-track { width: 100%; height: 8px; background: var(--subcard-navy); border-radius: 999px; overflow: hidden; border: 1px solid var(--card-border); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan-primary), var(--success)); border-radius: 999px; }
+    .team-task-filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 16px; }
+    .team-task-filters-label { color:var(--text-muted); font-size:.82rem; font-weight:700; margin-inline-end:4px; }
+    .team-task-filter {
+      appearance:none; border:1px solid #e1e6ef; border-radius:9px;
+      background:#fff; color:#526078; padding:8px 14px;
+      font:inherit; font-size:.78rem; font-weight:800; cursor:pointer;
+      box-shadow:0 2px 5px rgba(26,34,56,.06);
+      transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    }
+    .team-task-filter:hover { filter:brightness(.97); transform:translateY(-1px); }
+    .team-task-filter.active { background:#1A2238; color:#fff; border-color:#1A2238; box-shadow:0 2px 5px rgba(26,34,56,.12); }
+    html[data-theme="dark"] .team-task-filter { background:#fff; color:#7c8495; border-color:#e7eaf0; }
+    html[data-theme="dark"] .team-task-filter.active { background:#1A2238; color:#fff; border-color:#1A2238; }
+    .team-task-filter:focus-visible { outline:3px solid #1A2238; outline-offset:2px; }
+    html[data-theme="dark"] .team-task-filter:focus-visible { outline-color:#FFC300; }
+    .tasks-section-title { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .tasks-list { display: flex; flex-direction: column; gap: 8px; }
+    .task-item { background: var(--card-navy); border: 1px solid var(--card-border); border-right: 3px solid var(--cyan-primary); border-radius: 12px; padding: 11px 13px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 10px rgba(0,0,0,.08); }
+    .task-item.overdue { border-right-color: var(--danger); background: rgba(239, 68, 68, 0.05); }
+    .task-item.done { border-right-color: var(--success); opacity: 0.85; }
+    .task-title { font-size: 0.88rem; font-weight: 700; color: var(--text-main); text-decoration: none; line-height:1.65; word-break: break-word; }
+    a.task-title:hover { color: var(--cyan-glow); }
+    .task-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 0.75rem; }
+    .mini-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items:center; }
+    .mini-badge { display:inline-flex; align-items:center; padding: 3px 9px; border-radius: 20px; font-size: .72rem; line-height:1.55; font-weight: 700; }
+    .badge-cat { background: rgba(148, 163, 184, 0.14); color: var(--text-muted); }
+    .priority-urgent { background: var(--danger-bg); color: #fca5a5; }
+    .priority-important { background: var(--warning-bg); color: #fcd34d; }
+    .priority-maybe { background: var(--info-bg); color: #7dd3fc; }
+    .deadline-tag { display:inline-flex; align-items:center; border-radius:20px; padding:3px 9px; background:rgba(148,163,184,.14); color: var(--text-muted); direction: ltr; font-weight: 700; }
+    .deadline-tag.overdue { background:var(--danger-bg); color: #fca5a5; }
+    .empty-tasks { border: 1px dashed var(--card-border); border-radius: 10px; padding: 10px; text-align: center; color: var(--text-muted); font-size: 0.78rem; }
+    .done-details { margin-top: auto; border-top: 1px solid var(--card-border); padding-top: 10px; }
+    .done-summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); user-select: none; }
+    .done-summary::-webkit-details-marker { display: none; }
+    .done-details[open] .done-summary { color: #6ee7b7; margin-bottom: 8px; }
+    .state-box { background: var(--card-navy); border: 1px dashed var(--card-border); border-radius: 14px; padding: 28px; text-align: center; color: var(--text-muted); }
+    .nudge-btn { flex:0 0 auto; border:1px solid #d6a300; background:#fff7dc; color:#805f00; border-radius:9px; padding:8px 11px; font:inherit; font-size:.78rem; font-weight:800; cursor:pointer; transition:background .15s ease,transform .15s ease; }
+    .nudge-btn:hover:not(:disabled) { background:#ffe9a3; transform:translateY(-1px); }
+    .nudge-btn:disabled { opacity:.65; cursor:not-allowed; }
+    .nudge-btn.is-sent { background:#e9f7ef; border-color:#b9e4ca; color:#087443; }
+    .nudge-inbox { margin:0 0 18px; padding:16px 18px; border:1px solid #f0d77c; border-right:4px solid #FFC300; border-radius:15px; background:#fff9e8; color:#20283a; box-shadow:0 8px 24px #15213a0a; }
+    .nudge-inbox[hidden] { display:none; }
+    .nudge-inbox-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+    .nudge-inbox-head strong { display:block; color:#1A2238; font-size:.95rem; }
+    .nudge-inbox-head span { display:block; color:#64748b; font-size:.76rem; margin-top:2px; }
+    .nudge-inbox-list { display:grid; gap:7px; }
+    .nudge-notification { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:9px 11px; border:1px solid #f0e4bd; border-radius:10px; background:#fff; font-size:.84rem; }
+    .nudge-notification strong { color:#1A2238; }
+    .nudge-notification span { color:#475569; }
+    .nudge-dismiss { border:0; border-radius:9px; padding:8px 12px; background:#1A2238; color:#fff; font:inherit; font-size:.76rem; font-weight:700; cursor:pointer; }
+    .nudge-dismiss:disabled { opacity:.6; cursor:wait; }
+    html[data-theme="dark"] .nudge-inbox { background:#332b18; border-color:#6b5722; color:#f8fafc; }
+    html[data-theme="dark"] .nudge-inbox-head strong, html[data-theme="dark"] .nudge-notification strong { color:#ffe08a; }
+    html[data-theme="dark"] .nudge-inbox-head span, html[data-theme="dark"] .nudge-notification span { color:#cbd5e1; }
+    html[data-theme="dark"] .nudge-notification { background:#111c2e; border-color:#52617a; }
+    html[data-theme="dark"] .nudge-btn { background:#3b321b; color:#ffe08a; border-color:#8a6d1f; }
+    html[data-theme="dark"] .nudge-btn.is-sent { background:#12372b; color:#6ee7b7; border-color:#276749; }
+    @media (max-width:1024px) { .members-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:900px) {
+      .team-workspace-layout { grid-template-columns:1fr; gap:14px; }
+      .team-dashboard-nav { position:sticky; top:0; z-index:30; display:flex; overflow-x:auto; gap:7px; padding:8px; scrollbar-width:thin; }
+      .team-dashboard-nav-heading { display:none; }
+      .team-dashboard-nav-item { flex:0 0 auto; width:auto; min-height:42px; padding:7px 12px; white-space:nowrap; }
+      .team-dashboard-nav-item span:first-child { width:25px; height:25px; }
+    }
+    @media (max-width:680px) {
+      .members-grid { grid-template-columns:1fr; }
+      .site-header { margin-bottom:18px; }
+      .site-header-inner { min-height:68px; }
+      .site-brand img { width:36px; height:36px; }
+      .site-brand-title { font-size:.9rem; }
+      .site-brand-subtitle { font-size:.68rem; }
+      .header-actions { gap:6px; }
+      .theme-toggle, .individual-link { min-height:38px; padding:6px 9px; font-size:.72rem; }
+      .team-hero { padding:17px; }
+      .hero-stats { width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .hero-pill { min-width:0; padding:8px 5px; }
+      .team-selector-box { margin:18px auto; padding:22px 17px; }
+      .team-links-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap" id="app">
+    <div class="state-box">جاري تحميل بيانات الفريق...</div>
+  </div>
+
+  <!-- نافذة إضافة رابط -->
+  <div class="modal-overlay" id="link-modal">
+    <div class="modal-card">
+      <h3>📌 إضافة رابط جديد للفريق</h3>
+      <form id="add-link-form" onsubmit="submitNewLink(event)">
+        <div class="form-field">
+          <label>اسم الرابط</label>
+          <input type="text" id="link-name" required placeholder="مثلاً: شيت Gym الأسبوع الثالث" />
+        </div>
+        <div class="form-field">
+          <label>الرابط (URL)</label>
+          <input type="url" id="link-url" required placeholder="https://..." dir="ltr" />
+        </div>
+        <div class="form-field">
+          <label>المجموعة (Toggle List)</label>
+          <input type="text" id="link-group" list="existing-groups" placeholder="مثلاً: شيتات، مصادر، ميتنج..." />
+          <datalist id="existing-groups"></datalist>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeLinkModal()">إلغاء</button>
+          <button type="submit" class="add-btn" id="save-link-btn">حفظ الرابط</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function renderSiteHeader() {
+      return `
+        <header class="site-header">
+          <div class="site-header-inner">
+            <div class="site-brand">
+              <img src="/favicon.svg?v=3" alt="شعار ECPC">
+              <div class="site-brand-copy">
+                <div class="site-brand-title">ECPC 2027</div>
+                <div class="site-brand-subtitle">مساحة الفريق المشتركة</div>
+              </div>
+            </div>
+            <div class="header-actions">
+              <a class="individual-link" href="/trainee-dashboard.html" aria-label="العودة إلى لوحة المتدرب الفردية">← العودة للوضع الفردي</a>
+              <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="تغيير مظهر الصفحة">☀️ / 🌙 المظهر</button>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+    function applyTheme(theme) { document.documentElement.dataset.theme = theme === "light" ? "light" : "dark"; }
+    function toggleTheme() {
+      const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      applyTheme(nextTheme);
+      try { localStorage.setItem("ecpc-theme", nextTheme); } catch (_) {}
+    }
+    try {
+      const savedTheme = localStorage.getItem("ecpc-theme");
+      applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    } catch (_) { applyTheme("light"); }
+
+    function blockedPublicPreviewFetch() {
+      return Promise.reject(new Error("Public preview is offline and does not connect to an API."));
+    }
+
+    const DESIGN_PREVIEW = new URLSearchParams(window.location.search).get("preview") === "design";
+    let currentTeamName = "";
+    let currentTeamId = "";
+    let currentTeamLinks = [];
+    let currentMemberId = "";
+    let showNudgeButtons = DESIGN_PREVIEW;
+    let nudgePreviewOnly = DESIGN_PREVIEW;
+    let currentTeamTaskFilter = "all";
+    let currentTeamMembers = [];
+    let currentTeamToday = "";
+
+    const DEMO_TEAMS = [
+      { id:"demo-ba7r", name:"Ba7r", plan:"Standard" },
+      { id:"demo-malak", name:"Malak", plan:"Standard" },
+      { id:"demo-hassan", name:"Hassan", plan:"Standard" }
+    ];
+    const DEMO_MEMBERS = {
+      "demo-ba7r": [
+        {
+          id:"demo-self", name:"متدرب تجريبي", handle:"demo_handle", solved_today:true, streak:4,
+          tasks:[
+            {name:"حل مسائل Codeforces مستوى 800",category:"Problem Solving",priority:"Important",deadline:"2026-12-09",check:false,url:"https://codeforces.com"},
+            {name:"مراجعة Two Pointers",category:"Topic",priority:"Maybe Useful",deadline:"2026-12-12",check:false,url:""}
+          ],
+          completed_tasks:[
+            {name:"حل 3 مسائل تنفيذية",category:"Practice",priority:"Important",deadline:"2026-12-04",check:true,url:""}
+          ]
+        },
+        {
+          id:"demo-peer", name:"عضو تجريبي آخر", handle:"sample_member", solved_today:false, streak:2,
+          tasks:[
+            {name:"مراجعة Greedy",category:"Topic",priority:"Urgent",deadline:"2026-12-05",check:false,url:""}
+          ],
+          completed_tasks:[
+            {name:"مشاركة في الكونتست الأسبوعي",category:"Contest",priority:"Important",deadline:"2026-12-02",check:true,url:""}
+          ]
+        }
+      ],
+      "demo-malak": [
+        {name:"عضوة تجريبية",handle:"sample_girl",solved_today:true,streak:6,tasks:[],completed_tasks:[]}
+      ],
+      "demo-hassan": [
+        {name:"عضو تجريبي",handle:"sample_hassan",solved_today:false,streak:1,tasks:[],completed_tasks:[]}
+      ]
+    };
+    const DEMO_LINKS = [
+      {name:"مساحة التدريب",url:"https://codeforces.com",group:"مصادر",added_by:"بيانات تجريبية"},
+      {name:"كونتست تجريبي",url:"https://codeforces.com/contests",group:"Contests",added_by:"بيانات تجريبية"}
+    ];
+
+    function renderNudgeInbox() {
+      return '<section id="team-nudge-inbox" class="nudge-inbox" hidden aria-live="polite"></section>';
+    }
+
+    async function loadNudges() {
+      if (DESIGN_PREVIEW) return;
+      const container = document.getElementById("team-nudge-inbox");
+      if (!container) return;
+      try {
+        const response = await blockedPublicPreviewFetch("/api/data/team?action=nudges", { credentials:"same-origin", cache:"no-store" });
+        const data = await response.json();
+        if (!response.ok || !data.ok || !Array.isArray(data.nudges) || !data.nudges.length) return;
+        const items = data.nudges;
+        container.innerHTML = [
+          '<div class="nudge-inbox-head"><div><strong>💪 وصلك تشجيع من زميلك</strong><span>رسالة من أعضاء فريقك</span></div><button type="button" class="nudge-dismiss" id="dismiss-team-nudges">تمام، وصلت</button></div>',
+          '<div class="nudge-inbox-list">' + items.map(item => '<div class="nudge-notification"><strong>' + escapeHTML(item.from_name || "زميلك") + '</strong><span>بيقولك: ' + escapeHTML(item.message || "يلا شد حيلك 💪") + '</span></div>').join("") + '</div>'
+        ].join("");
+        container.hidden = false;
+        document.getElementById("dismiss-team-nudges").addEventListener("click", async () => {
+          const button = document.getElementById("dismiss-team-nudges");
+          button.disabled = true;
+          try {
+            const responses = await Promise.all(items.map(item => blockedPublicPreviewFetch("/api/data/team?action=read_nudge", {
+              method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({notification_id:item.id})
+            })));
+            if (responses.some(response => !response.ok)) throw new Error("Could not mark all nudges read");
+            container.hidden = true;
+          } catch (_) { button.disabled = false; button.textContent = "حاول تاني"; }
+        });
+      } catch (_) {}
+    }
+    function renderPreviewNotice() {
+      return DESIGN_PREVIEW ? `
+        <div class="state-box" style="margin:14px 0;border-style:solid;border-color:#d6a300;background:rgba(255,195,0,.08)">
+          <strong style="color:var(--cyan-glow)">👁️ وضع معاينة التصميم</strong>
+          <div style="font-size:.82rem;margin-top:4px">بيانات وهمية للاختبار فقط — لا يتم تحميل بيانات حقيقية أو حفظ أي تغييرات</div>
+        </div>
+      ` : "";
+    }
+
+    function getCairoTodayISO() {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    function getPriorityClass(priority) {
+      const p = (priority || "").trim().toLowerCase();
+      if (p === "urgent") return "priority-urgent";
+      if (p === "important") return "priority-important";
+      return "priority-maybe";
+    }
+
+    function openLinkModal() {
+      const datalist = document.getElementById("existing-groups");
+      const groups = Array.from(new Set(currentTeamLinks.map(l => l.group || "عام")));
+      datalist.innerHTML = groups.map(g => `<option value="${escapeHTML(g)}"></option>`).join("");
+      document.getElementById("link-modal").classList.add("open");
+    }
+
+    function closeLinkModal() {
+      document.getElementById("link-modal").classList.remove("open");
+      document.getElementById("add-link-form").reset();
+    }
+
+    function renderPinnedLinks() {
+      const container = document.getElementById("pinned-links-container");
+      if (!container) return;
+
+      if (currentTeamLinks.length === 0) {
+        container.innerHTML = `<div class="empty-tasks">لا توجد روابط مثبتة لهذا الفريق بعد. اضغط على "+ إضافة رابط" للبدء.</div>`;
+        return;
+      }
+
+      const grouped = new Map();
+      currentTeamLinks.forEach(link => {
+        const g = (link.group || "عام").trim() || "عام";
+        if (!grouped.has(g)) grouped.set(g, []);
+        grouped.get(g).push(link);
+      });
+
+      const html = Array.from(grouped.entries()).map(([groupName, items]) => `
+        <details class="link-group-details" open>
+          <summary class="link-group-summary">
+            <span>📂 ${escapeHTML(groupName)}</span>
+            <span>${items.length}</span>
+          </summary>
+          <div class="link-group-list">
+            ${items.map(item => `
+              <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="pinned-link-item">
+                <span>🔗 ${escapeHTML(item.name)} ↗</span>
+                ${item.added_by ? `<span class="pinned-link-by">${escapeHTML(item.added_by)}</span>` : ""}
+              </a>
+            `).join("")}
+          </div>
+        </details>
+      `).join("");
+
+      container.innerHTML = `<div class="groups-grid">${html}</div>`;
+    }
+
+    async function loadTeamLinks(teamId) {
+      const container = document.getElementById("pinned-links-container");
+      if (DESIGN_PREVIEW) {
+        currentTeamLinks = DEMO_LINKS.slice();
+        renderPinnedLinks();
+        return;
+      }
+      try {
+        if (!teamId) throw new Error("معرّف الفريق غير متاح");
+        const res = await blockedPublicPreviewFetch(`/api/data/team_links?team_id=${encodeURIComponent(teamId)}`, {
+          credentials: "same-origin",
+          cache: "no-store"
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "تعذر تحميل الروابط");
+        currentTeamLinks = data.links || [];
+        renderPinnedLinks();
+      } catch (err) {
+        if (container) container.innerHTML = `<div class="empty-tasks">تعذر تحميل الروابط حالياً.</div>`;
+      }
+    }
+
+    async function submitNewLink(e) {
+      e.preventDefault();
+      if (DESIGN_PREVIEW) {
+        alert("وضع المعاينة للقراءة فقط؛ لا يمكن حفظ تغييرات.");
+        return;
+      }
+      const btn = document.getElementById("save-link-btn");
+      const name = document.getElementById("link-name").value.trim();
+      const url = document.getElementById("link-url").value.trim();
+      const group = document.getElementById("link-group").value.trim() || "عام";
+      btn.disabled = true;
+      btn.textContent = "جاري الحفظ...";
+
+      try {
+        const res = await blockedPublicPreviewFetch("/api/data/team_links", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name, url, group,
+            team_id: currentTeamId
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "تعذر حفظ الرابط");
+
+        currentTeamLinks.push(data.link);
+        renderPinnedLinks();
+        closeLinkModal();
+      } catch (err) {
+        alert(err.message || "تعذر حفظ الرابط. حاول مرة أخرى.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "حفظ الرابط";
+      }
+    }
+
+    function renderTaskItem(task, isDone) {
+      const hasUrl = task.url && task.url.trim() !== "";
+      const titleHTML = hasUrl
+        ? `<a href="${escapeHTML(task.url)}" target="_blank" rel="noopener noreferrer" class="task-title">${escapeHTML(task.name)} ↗</a>`
+        : `<span class="task-title">${escapeHTML(task.name)}</span>`;
+      const statusClass = isDone ? "done" : (task.isOverdue ? "overdue" : "");
+      const rightMeta = isDone
+        ? `<span class="deadline-tag">✅ مكتملة</span>`
+        : `<span class="deadline-tag ${task.isOverdue ? "overdue" : ""}">${task.isOverdue ? "🔴" : "📅"} ${escapeHTML(task.deadline)}</span>`;
+
+      return `
+        <div class="task-item ${statusClass}">
+          ${titleHTML}
+          <div class="task-meta">
+            <div class="mini-badges">
+              <span class="mini-badge badge-cat">${escapeHTML(task.category || "عام")}</span>
+              <span class="mini-badge ${getPriorityClass(task.priority)}">${escapeHTML(task.priority || "Maybe Useful")}</span>
+            </div>
+            ${rightMeta}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMemberCard(member, todayCairo) {
+      const pending = (member.tasks || [])
+        .filter((t) => !t.check && t.deadline && t.deadline.trim() !== "")
+        .map((t) => ({ ...t, isOverdue: t.deadline.slice(0, 10) < todayCairo }))
+        .sort((a, b) => a.deadline.localeCompare(b.deadline));
+      const visiblePending = pending.filter((task) => {
+        if (currentTeamTaskFilter === "overdue") return task.isOverdue;
+        if (currentTeamTaskFilter === "upcoming") return !task.isOverdue;
+        return true;
+      });
+      const completed = (member.completed_tasks || []).slice().sort((a, b) => (b.deadline || "").localeCompare(a.deadline || ""));
+      const showingArchive = currentTeamTaskFilter === "archive";
+      const visibleTasks = showingArchive ? completed : visiblePending;
+      const sectionTitle = showingArchive ? "أرشيف المهام المكتملة" : "المهام المفتوحة";
+      const emptyMessage = showingArchive ? "لا توجد مهام مكتملة في الأرشيف حتى الآن" : (pending.length ? "لا توجد مهام تطابق الفلتر المحدد" : "لا توجد مهام مفتوحة حالياً");
+      const overdueCount = pending.filter((t) => t.isOverdue).length;
+      const totalTasks = pending.length + completed.length;
+      const rate = totalTasks > 0 ? Math.round((completed.length / totalTasks) * 100) : 100;
+      const handle = (member.handle || "").trim();
+      const cfUrl = handle ? `https://codeforces.com/profile/${encodeURIComponent(handle)}` : "";
+
+      return `
+        <article class="member-card ${overdueCount > 0 ? "has-overdue" : "all-good"}">
+          <div class="member-head">
+            <div>
+              <h2 class="member-name">${escapeHTML(member.name)}</h2>
+              ${handle ? `<a href="${cfUrl}" target="_blank" rel="noopener noreferrer" class="cf-handle">@${escapeHTML(handle)}</a>` : ""}
+            </div>
+            ${member.id && member.id !== currentMemberId && showNudgeButtons ? `<button type="button" class="nudge-btn" data-nudge-member="${escapeHTML(member.id)}" ${nudgePreviewOnly ? "disabled title='زر تجريبي للمعاينة فقط — الإرسال متاح للمتدربين'" : ""}>👆 نكز</button>` : ""}
+          </div>
+          <div class="member-kpis">
+            <div class="kpi-box"><span class="kpi-label">حل اليوم</span><span class="kpi-val">${member.solved_today ? "✅" : "❌"}</span></div>
+            <div class="kpi-box"><span class="kpi-label">Streak</span><span class="kpi-val streak">🔥 ${Number(member.streak || 0)}</span></div>
+            <div class="kpi-box"><span class="kpi-label">الإنجاز</span><span class="kpi-val rate">${rate}%</span></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>المكتمل: ${completed.length} / ${totalTasks}</span><span>متأخرات: ${overdueCount}</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width: ${rate}%"></div></div>
+          </div>
+          <div>
+            <div class="tasks-section-title"><span>${sectionTitle}</span><span>${visibleTasks.length} / ${showingArchive ? completed.length : pending.length}</span></div>
+            <div class="tasks-list">
+              ${visibleTasks.length > 0 ? visibleTasks.map((t) => renderTaskItem(t, showingArchive)).join("") : `<div class="empty-tasks">${emptyMessage}</div>`}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTeamSelector(teams) {
+      const availableTeams = (teams || [])
+        .filter((team) => team && team.name)
+        .slice()
+        .sort((a, b) => a.name.localeCompare(b.name, "ar"));
+      document.getElementById("app").innerHTML = `
+        ${renderSiteHeader()}
+        ${renderNudgeInbox()}
+        ${renderPreviewNotice()}
+        <div class="team-selector-box">
+          <h2>اختر الفريق</h2>
+          <p>تظهر هنا الفرق المتاحة لحسابك فقط.</p>
+          <div class="team-links-grid">
+            ${availableTeams.length > 0 ? availableTeams.map((team) => `<a class="team-pick-btn" href="team.html?${DESIGN_PREVIEW ? "preview=design&" : ""}team=${encodeURIComponent(team.name)}">${escapeHTML(team.name)}</a>`).join("") : `<div class="empty-tasks">لا توجد فرق متاحة لهذا الحساب.</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeamMembers() {
+      const container = document.getElementById("members-grid");
+      if (!container) return;
+      container.innerHTML = currentTeamMembers.length
+        ? currentTeamMembers.map((member) => renderMemberCard(member, currentTeamToday)).join("")
+        : `<div class="state-box">لا يوجد أعضاء مسجلون في هذا الفريق حتى الآن.</div>`;
+    }
+
+    function renderTeamPage(teamMembers, teamInfo) {
+      const todayCairo = getCairoTodayISO();
+      currentTeamMembers = teamMembers;
+      currentTeamToday = todayCairo;
+      currentTeamTaskFilter = "all";
+      const firstMember = teamMembers[0] || {};
+      currentTeamName = teamInfo?.name || firstMember.team || "الفريق";
+      currentTeamId = teamInfo?.id || "";
+      const plan = teamInfo?.plan || firstMember.plan || "غير محدد";
+      const lastUpdated = "";
+      const solvedTodayCount = teamMembers.filter((m) => m.solved_today).length;
+      let totalDone = 0, totalAll = 0, totalOverdue = 0;
+
+      teamMembers.forEach((m) => {
+        const pending = (m.tasks || []).filter((t) => !t.check && t.deadline && t.deadline.trim() !== "");
+        const done = (m.completed_tasks || []).length;
+        totalDone += done;
+        totalAll += done + pending.length;
+        totalOverdue += pending.filter((t) => t.deadline.slice(0, 10) < todayCairo).length;
+      });
+
+      const teamRate = totalAll > 0 ? Math.round((totalDone / totalAll) * 100) : 100;
+      document.title = `${currentTeamName} | ECPC 2027`;
+
+      document.getElementById("app").innerHTML = `
+        ${renderSiteHeader()}
+        ${renderPreviewNotice()}
+        <div class="team-workspace-layout">
+          <nav class="team-dashboard-nav" aria-label="أقسام مساحة الفريق">
+            <div class="team-dashboard-nav-heading">القائمة الرئيسية</div>
+            <button class="team-dashboard-nav-item active" type="button" data-team-nav="overview" aria-current="page"><span aria-hidden="true">⌂</span><span>نظرة عامة</span></button>
+            <button class="team-dashboard-nav-item" type="button" data-team-nav="links"><span aria-hidden="true">🔗</span><span>روابط الفريق</span></button>
+            <button class="team-dashboard-nav-item" type="button" data-team-nav="tasks"><span aria-hidden="true">✓</span><span>مهام الفريق</span></button>
+            <button class="team-dashboard-nav-item" type="button" data-team-nav="archive"><span aria-hidden="true">▤</span><span>الأرشيف</span></button>
+          </nav>
+          <div class="team-dashboard-content">
+            ${renderNudgeInbox()}
+            <header class="team-hero team-section-anchor" id="team-overview">
+          <div>
+            <div class="team-title-row">
+              <img class="team-brand-logo" src="/favicon.svg?v=3" alt="شعار ECPC">
+              <h1 class="team-name">فريق ${escapeHTML(currentTeamName)}</h1>
+              <span class="plan-badge">الخطة: ${escapeHTML(plan)}</span>
+            </div>
+            <p class="team-sub">لوحة متابعة الفريق المشتركة — بيانات محمية بتسجيل الدخول</p>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-pill"><span class="hero-pill-label">حلّوا اليوم</span><span class="hero-pill-val ${solvedTodayCount === teamMembers.length ? "ok" : ""}">${solvedTodayCount} / ${teamMembers.length}</span></div>
+            <div class="hero-pill"><span class="hero-pill-label">إنجاز الفريق</span><span class="hero-pill-val ok">${teamRate}%</span></div>
+            <div class="hero-pill"><span class="hero-pill-label">متأخرات</span><span class="hero-pill-val ${totalOverdue > 0 ? "warn" : "ok"}">${totalOverdue}</span></div>
+          </div>
+            </header>
+
+            <section class="pinned-section team-section-anchor" id="team-links">
+          <div class="pinned-header">
+            <h2 class="pinned-title">📌 روابط الفريق المثبتة</h2>
+             ${DESIGN_PREVIEW ? '<button type="button" class="add-btn" disabled title="زر تجريبي — المعاينة للقراءة فقط">+ إضافة رابط</button>' : '<button type="button" class="add-btn" onclick="openLinkModal()">+ إضافة رابط</button>'}
+          </div>
+          <div id="pinned-links-container">
+            <div class="empty-tasks">جاري تحميل روابط الفريق...</div>
+          </div>
+            </section>
+
+            <section class="team-section-anchor" id="team-tasks">
+        <section class="team-task-filters" aria-label="تصفية مهام الفريق">
+          <span class="team-task-filters-label">تصفية المهام:</span>
+          <button type="button" class="team-task-filter active" data-team-task-filter="all" aria-pressed="true">كل المهام الحالية</button>
+          <button type="button" class="team-task-filter" data-team-task-filter="overdue" aria-pressed="false">متأخرة</button>
+          <button type="button" class="team-task-filter" data-team-task-filter="upcoming" aria-pressed="false">قادمة</button>
+          <button type="button" class="team-task-filter" data-team-task-filter="archive" aria-pressed="false">الأرشيف</button>
+        </section>
+        <main class="members-grid" id="members-grid">
+          ${teamMembers.length ? teamMembers.map((m) => renderMemberCard(m, todayCairo)).join("") : `<div class="state-box">لا يوجد أعضاء مسجلون في هذا الفريق حتى الآن.</div>`}
+        </main>
+            </section>
+          </div>
+        </div>
+      `;
+
+      loadTeamLinks(currentTeamId);
+      loadNudges();
+    }
+
+    async function initTeamPage() {
+      const params = new URLSearchParams(window.location.search);
+      const requestedTeam = (params.get("team") || "").trim().toLowerCase();
+      const app = document.getElementById("app");
+
+      if (DESIGN_PREVIEW) {
+        currentMemberId = "demo-self";
+        const selectedTeam = DEMO_TEAMS.find(team => team.name.toLowerCase() === requestedTeam);
+        if (!requestedTeam || !selectedTeam) {
+          renderTeamSelector(DEMO_TEAMS);
+          return;
+        }
+        const demoMembers = (DEMO_MEMBERS[selectedTeam.id] || []).map(member => ({
+          ...member,
+          team: selectedTeam.name,
+          plan: selectedTeam.plan
+        }));
+        renderTeamPage(demoMembers, selectedTeam);
+        return;
+      }
+
+      try {
+        const res = await blockedPublicPreviewFetch("/api/data/team", {
+          credentials: "same-origin",
+          cache: "no-store"
+        });
+
+        if (res.status === 401) {
+          app.innerHTML = `<div class="state-box">لازم تسجل الدخول علشان تفتح مساحة الفريق.<p style="margin-top:12px"><a class="team-pick-btn" href="login.html">تسجيل الدخول</a></p></div>`;
+          return;
+        }
+
+        if (res.status === 403) {
+          app.innerHTML = `<div class="state-box">ليس لديك صلاحية لعرض بيانات هذا الفريق.</div>`;
+          return;
+        }
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const payload = await res.json();
+        if (!payload.ok) throw new Error(payload.error || "تعذر تحميل بيانات الفريق");
+
+        const teams = Array.isArray(payload.teams) ? payload.teams : [];
+        const members = Array.isArray(payload.members) ? payload.members : [];
+        currentMemberId = payload.current_member_id || "";
+        showNudgeButtons = payload.role === "trainee" || payload.role === "coach";
+        nudgePreviewOnly = DESIGN_PREVIEW;
+
+        if (!requestedTeam) {
+          renderTeamSelector(teams);
+          loadNudges();
+          return;
+        }
+
+        const selectedTeam = teams.find(
+          (team) => (team.name || "").trim().toLowerCase() === requestedTeam
+        );
+
+        if (!selectedTeam) {
+          app.innerHTML = `<div class="state-box">الفريق غير موجود أو ليس لديك صلاحية لعرضه.</div>`;
+          return;
+        }
+
+        const normalizedMembers = members
+          .filter((member) => member.team_id === selectedTeam.id)
+          .map((member) => {
+            const allTasks = Array.isArray(member.tasks) ? member.tasks : [];
+            const normalizeTask = (task) => ({
+              ...task,
+              category: Array.isArray(task.category)
+                ? task.category.join("، ")
+                : (task.category || "عام"),
+              url: Array.isArray(task.urls)
+                ? (task.urls.find((url) => typeof url === "string" && url.trim()) || "")
+                : (task.url || "")
+            });
+
+            return {
+              ...member,
+              team: member.team_name || selectedTeam.name,
+              plan: member.plan || selectedTeam.plan || "غير محدد",
+              tasks: allTasks
+                .filter((task) => !task.check && task.deadline)
+                .map(normalizeTask),
+              completed_tasks: allTasks
+                .filter((task) => task.check)
+                .map(normalizeTask)
+            };
+          });
+
+        renderTeamPage(normalizedMembers, selectedTeam);
+      } catch (err) {
+        app.innerHTML = `<div class="state-box">تعذر تحميل بيانات الفريق حالياً. حدّث الصفحة، وإذا استمرت المشكلة تواصل مع مسؤول النظام.</div>`;
+      }
+    }
+
+    document.getElementById("app").addEventListener("click", event => {
+      const navButton = event.target.closest("[data-team-nav]");
+      if (navButton) {
+        const target = navButton.dataset.teamNav;
+        document.querySelectorAll("[data-team-nav]").forEach(button => {
+          const active = button === navButton;
+          button.classList.toggle("active", active);
+          if (active) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        });
+        if (target === "tasks" || target === "archive") {
+          const filter = target === "archive" ? "archive" : "all";
+          currentTeamTaskFilter = filter;
+          document.querySelectorAll("[data-team-task-filter]").forEach(button => {
+            const active = button.dataset.teamTaskFilter === filter;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-pressed", String(active));
+          });
+          renderTeamMembers();
+        }
+        const section = document.getElementById(target === "overview" ? "team-overview" : target === "links" ? "team-links" : "team-tasks");
+        if (section) section.scrollIntoView({behavior:"smooth",block:"start"});
+        return;
+      }
+      const filterButton = event.target.closest("[data-team-task-filter]");
+      if (filterButton) {
+        currentTeamTaskFilter = filterButton.dataset.teamTaskFilter || "all";
+        document.querySelectorAll("[data-team-task-filter]").forEach(button => {
+          const active = button === filterButton;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        renderTeamMembers();
+        const archiveActive = currentTeamTaskFilter === "archive";
+        document.querySelectorAll("[data-team-nav]").forEach(button => {
+          const target = button.dataset.teamNav;
+          const active = (archiveActive && target === "archive") || (!archiveActive && target === "tasks");
+          button.classList.toggle("active", active);
+          if (active) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        });
+        return;
+      }
+    });
+
+    document.getElementById("app").addEventListener("click", async event => {
+      const button = event.target.closest("[data-nudge-member]");
+      if (!button || button.disabled || DESIGN_PREVIEW) return;
+      const targetMemberId = button.dataset.nudgeMember;
+      if (!targetMemberId) return;
+      button.disabled = true;
+      button.textContent = "جاري الإرسال...";
+      try {
+        const response = await blockedPublicPreviewFetch("/api/data/team?action=nudge", {
+          method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({target_member_id:targetMemberId})
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || "تعذر إرسال النكز");
+        button.textContent = "تم النكز ✓";
+        button.classList.add("is-sent");
+        button.title = "وصل له إشعار تشجيع";
+      } catch (error) {
+        button.disabled = false;
+        button.textContent = "👆 نكز";
+        alert(error.message || "تعذر إرسال النكز حالياً.");
+      }
+    });
+
+    initTeamPage();
+  </script>
+</body>
+</html>

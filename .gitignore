@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.DS_Store
+data.json
+notification_state.json
+db_ids.json
+*.sqlite
+*.sqlite3
+*.db

@@ -1,0 +1,1495 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta name="theme-color" content="#1A2238">
+  <title>ECPC 2027 | Trainee Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #1A2238;
+      --navy-light: #26324d;
+      --yellow: #FFC300;
+      --blue: #007BFF;
+      --red: #DC3545;
+      --green: #198754;
+      --bg: #f3f5f9;
+      --white: #ffffff;
+      --text: #20283a;
+      --muted: #7c8495;
+      --border: #e7eaf0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans Arabic', sans-serif;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .preview-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 5%;
+      background: #fff3cd;
+      color: #664d03;
+      border-bottom: 1px solid #ffecb5;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+    html[data-theme="dark"] .preview-banner {
+      background: #3b321b;
+      color: #ffe08a;
+      border-color: #66521d;
+    }
+    body.preview-mode .preview-banner { display: flex; }
+    body.preview-mode #refresh-activity-btn,
+    body.preview-mode #logout-btn { display: none; }
+    body.preview-mode #preview-return { display: inline-flex !important; }
+    body.preview-mode #add-task-btn,
+    body.preview-mode #open-daily-excuse,
+    body.preview-mode [data-task-toggle] {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 15px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .brand-logo { width: 40px; height: 40px; display: block; flex: 0 0 auto; border-radius: 10px; box-shadow: 0 3px 12px #0003; }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      background: var(--yellow);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      font-weight: 900;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .top-actions button {
+      background: transparent;
+      border: 1px solid #ffffff40;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 9px;
+    }
+
+    .top-actions button:hover {
+      background: #ffffff15;
+    }
+
+    main {
+      width: min(1200px, 92%);
+      margin: 30px auto 60px;
+    }
+
+    .welcome {
+      background: var(--navy);
+      color: white;
+      padding: 28px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 35px solid #ffffff08;
+      border-radius: 50%;
+      left: -65px;
+      top: -100px;
+    }
+
+    .welcome h1 {
+      margin: 0 0 7px;
+      font-size: clamp(23px, 4vw, 32px);
+    }
+
+    .welcome p {
+      margin: 0;
+      color: #c6ccda;
+    }
+
+    .team-badge {
+      background: #ffffff12;
+      border: 1px solid #ffffff25;
+      border-radius: 12px;
+      padding: 12px 18px;
+      min-width: 150px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .team-badge small {
+      display: block;
+      color: #c6ccda;
+      margin-bottom: 3px;
+    }
+
+    .team-badge strong {
+      font-size: 18px;
+      color: var(--yellow);
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .section-heading h2 {
+      font-size: 19px;
+      margin: 0;
+      color: var(--navy);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .team-link { display:inline-flex; align-items:center; gap:7px; background:var(--yellow); color:var(--navy); text-decoration:none; padding:10px 14px; border-radius:10px; font-weight:800; position:relative; z-index:1; }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 19px;
+      border-radius: var(--radius);
+    }
+
+    .stat-card .label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat-card .number {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 5px;
+    }
+
+    .stat-card .hint {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .tab.active {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+    }
+
+    .task-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .task {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .task-main {
+      min-width: 0;
+    }
+
+    .task-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.75;
+      color: var(--navy);
+      overflow-wrap: anywhere;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: #f0f2f6;
+      color: #626b7c;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .chip.overdue {
+      background: #fff0f1;
+      color: var(--red);
+    }
+
+    .chip.done {
+      background: #e9f7ef;
+      color: var(--green);
+    }
+
+    .chip.priority {
+      background: #fff7dc;
+      color: #946c00;
+    }
+
+    .task-link {
+      display: inline-block;
+      margin-top: 9px;
+      color: var(--blue);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .task-link:hover {
+      text-decoration: underline;
+    }
+
+    .task-status {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-done {
+      color: var(--green);
+    }
+
+    .status-open {
+      color: var(--muted);
+    }
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .member-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .member-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .member-name {
+      color: var(--navy);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .member-handle {
+      color: var(--muted);
+      font-size: 12px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .member-summary {
+      display: flex;
+      gap: 15px;
+      color: var(--muted);
+      font-size: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 13px;
+    }
+
+    .member-tasks {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .member-tasks h4 {
+      margin: 0 0 9px;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .mini-task {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .mini-task:last-child {
+      border-bottom: 0;
+    }
+
+    .mini-task span:first-child {
+      overflow-wrap: anywhere;
+    }
+
+    .shared-task {
+      border-right: 4px solid var(--yellow);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 25px 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .message {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 35px 20px;
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .message h2 {
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+
+    .message p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .task-toggle {
+      flex-shrink: 0; border: 1px solid var(--border); background: white;
+      color: var(--navy); border-radius: 9px; padding: 8px 11px;
+      font-size: 12px; font-weight: 700; min-width: 105px;
+    }
+    .task-toggle:hover:not(:disabled) { border-color: var(--navy); background: #f5f7fb; }
+    .task-toggle.is-done { color: var(--green); border-color: #b9e4ca; background: #e9f7ef; }
+    .task-toggle:disabled { cursor: not-allowed; opacity: 0.55; }
+    .add-task-btn { border: 0; background: var(--yellow); color: var(--navy); border-radius: 9px; padding: 9px 15px; font-weight: 800; }
+    .add-task-btn:hover { filter: brightness(0.96); }
+    .modal-overlay { position: fixed; inset: 0; z-index: 1000; background: #101827a8; display: grid; place-items: center; padding: 18px; }
+    .task-modal { width: min(460px, 100%); background: white; border-radius: 16px; padding: 22px; box-shadow: 0 15px 50px #0002; }
+    .task-modal h2 { margin: 0 0 17px; color: var(--navy); font-size: 20px; }
+    .task-form-field { display: grid; gap: 6px; margin-bottom: 13px; }
+    .task-form-field label { color: var(--text); font-size: 13px; font-weight: 700; }
+    .task-form-field input, .task-form-field select { width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 9px; padding: 10px 11px; background: white; color: var(--text); }
+    .task-form-actions { display: flex; gap: 9px; margin-top: 18px; }
+    .task-form-actions button { flex: 1; border: 0; border-radius: 9px; padding: 10px; font-weight: 700; }
+    .task-submit { background: var(--navy); color: white; }
+    .task-cancel { background: #eef0f4; color: var(--text); }
+    .task-form-message { color: var(--red); font-size: 12px; min-height: 18px; margin-top: 8px; }
+    .hidden { display: none !important; }
+
+    #dashboard { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: start; direction: rtl; }
+    .dashboard-nav { position: sticky; top: 18px; display: grid; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 16px; background: var(--white); box-shadow: 0 8px 24px #15213a0a; }
+    .dashboard-nav-item { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 48px; padding: 10px 13px; border: 1px solid transparent; border-radius: 11px; background: transparent; color: var(--muted); text-align: right; font-weight: 700; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
+    .dashboard-nav-item span:first-child { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 9px; background: #eef1f6; color: var(--navy); font-size: 17px; }
+    .dashboard-nav-item:hover { background: #f6f7fa; color: var(--navy); transform: translateX(-2px); }
+    .dashboard-nav-item.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 6px 16px #1a223826; }
+    .dashboard-nav-item.active span:first-child { background: var(--yellow); color: var(--navy); }
+    .dashboard-content { min-width: 0; }
+    .nudge-inbox { margin:0 0 18px; padding:16px 18px; border:1px solid #f0d77c; border-right:4px solid #FFC300; border-radius:15px; background:#fff9e8; color:#20283a; box-shadow:0 8px 24px #15213a0a; }
+    .nudge-inbox[hidden] { display:none; }
+    .nudge-inbox-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+    .nudge-inbox-head strong { display:block; color:#1A2238; font-size:14px; }
+    .nudge-inbox-head span { display:block; color:#64748b; font-size:12px; margin-top:2px; }
+    .nudge-inbox-list { display:grid; gap:7px; }
+    .nudge-notification { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:9px 11px; border:1px solid #f0e4bd; border-radius:10px; background:#fff; font-size:13px; }
+    .nudge-notification strong { color:#1A2238; }
+    .nudge-notification span { color:#475569; }
+    .nudge-dismiss { border:0; border-radius:9px; padding:8px 12px; background:#1A2238; color:#fff; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+    .nudge-dismiss:disabled { opacity:.6; cursor:wait; }
+    html[data-theme="dark"] .nudge-inbox { background:#332b18; border-color:#6b5722; color:#f8fafc; }
+    html[data-theme="dark"] .nudge-inbox-head strong, html[data-theme="dark"] .nudge-notification strong { color:#ffe08a; }
+    html[data-theme="dark"] .nudge-inbox-head span, html[data-theme="dark"] .nudge-notification span { color:#cbd5e1; }
+    html[data-theme="dark"] .nudge-notification { background:#111c2e; border-color:#52617a; }
+    .dashboard-view-panel[hidden] { display: none !important; }
+    html[data-theme="dark"] .dashboard-nav { background: #111c2e; border-color: #29384f; }
+    html[data-theme="dark"] .dashboard-nav-item { color: #a8b3c7; }
+    html[data-theme="dark"] .dashboard-nav-item span:first-child { background: #26354d; color: #e5eaf2; }
+    html[data-theme="dark"] .dashboard-nav-item:hover { background: #1b2a40; color: #fff; }
+    html[data-theme="dark"] .dashboard-nav-item.active { background: #26334e; border-color: #52617a; color: #fff; }
+    .dashboard-nav-heading {
+      padding: 4px 10px 9px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3px;
+    }
+    html[data-theme="dark"] .dashboard-nav-heading { color: #c1cada; border-color: #29384f; }
+    @media (max-width: 720px) {
+      #dashboard { grid-template-columns: 1fr; gap: 14px; }
+      .dashboard-nav { position: sticky; top: 0; z-index: 20; display: flex; overflow-x: auto; gap: 7px; padding: 8px; scrollbar-width: thin; }
+      .dashboard-nav-heading { display: none; }
+      .dashboard-nav-item { flex: 0 0 auto; width: auto; min-height: 42px; padding: 7px 12px; white-space: nowrap; }
+      .dashboard-nav-item span:first-child { width: 25px; height: 25px; }
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 25px 10px;
+    }
+
+    @media (max-width: 750px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .member-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      main {
+        width: 94%;
+        margin-top: 18px;
+      }
+
+      .topbar {
+        padding: 12px 3%;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+      .brand-logo { width: 34px; height: 34px; }
+
+      .top-actions button {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+
+      .stat-card {
+        padding: 14px;
+      }
+
+      .stat-card .number {
+        font-size: 23px;
+      }
+
+      .task {
+        padding: 12px;
+      }
+    }
+  
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:9999;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:42px;min-height:42px;padding:8px 12px;border:1px solid #ffffff45;border-radius:12px;background:#1a2238;color:#fff;font-family:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 4px 16px #0002;transition:background .2s,border-color .2s}
+    .theme-toggle:hover{transform:translateY(-1px)}
+    html[data-theme="light"] .theme-toggle{background:#fff;color:#1a2238;border-color:#cbd5e1}
+    html[data-theme="light"]{color-scheme:light}
+    html[data-theme="dark"]{color-scheme:dark}
+    .top-actions .theme-toggle,.actions .theme-toggle,.top-bar>.theme-toggle{position:static;flex-shrink:0;box-shadow:none;transform:none}
+    @media(max-width:520px){.theme-toggle{top:9px;right:9px;min-width:38px;min-height:38px;padding:7px 9px;font-size:12px}}
+
+html[data-theme="dark"] body{background:#0b1220;color:#e5eaf2}
+html[data-theme="dark"] .stat-card,html[data-theme="dark"] .task-card,html[data-theme="dark"] .task,html[data-theme="dark"] .member-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .card,html[data-theme="dark"] .message,html[data-theme="dark"] .modal-content,html[data-theme="dark"] .form-card,html[data-theme="dark"] .task-form,html[data-theme="dark"] .filter-panel{background:#111c2e;border-color:#29384f;color:#e5eaf2}
+html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .name,html[data-theme="dark"] .task-title,html[data-theme="dark"] .label,html[data-theme="dark"] .number,html[data-theme="dark"] h2,html[data-theme="dark"] h3{color:#e5eaf2}
+html[data-theme="dark"] p,html[data-theme="dark"] .muted,html[data-theme="dark"] .hint,html[data-theme="dark"] .description{color:#a8b3c7}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0b1526!important;border-color:#334155!important;color:#e5eaf2!important}
+html[data-theme="dark"] .task-cancel{background:#29384f;color:#e5eaf2}
+html[data-theme="dark"] .task{border-color:#29384f}
+html[data-theme="dark"] .task-title{color:#ffd45a}
+html[data-theme="dark"] .task-link{color:#60a5fa}
+html[data-theme="dark"] .chip{background:#26354d;color:#d5deeb;border:1px solid #3a4b65}
+html[data-theme="dark"] .chip.priority{background:#594716;color:#ffe08a;border-color:#806522}
+html[data-theme="dark"] .chip.overdue{background:#4a2029;color:#ffb4bd;border-color:#71313d}
+html[data-theme="dark"] .chip.done{background:#173d32;color:#9ae6c5;border-color:#27634e}
+
+html[data-theme="light"] body { background:#f3f5f9; color:#20283a; }
+html[data-theme="light"] .message,html[data-theme="light"] .stat-card,html[data-theme="light"] .panel,html[data-theme="light"] .task,html[data-theme="light"] .task-card,html[data-theme="light"] .member-card,html[data-theme="light"] .task-modal,html[data-theme="light"] .modal-content,html[data-theme="light"] .task-form { background:#fff; color:#20283a; border-color:#e1e6ef; }
+html[data-theme="light"] .section-heading h2,html[data-theme="light"] .name,html[data-theme="light"] .label,html[data-theme="light"] .number,html[data-theme="light"] h2,html[data-theme="light"] h3 { color:#1e293b; }
+html[data-theme="light"] .task-title{color:#8a6500}
+html[data-theme="light"] .task-link{color:#1d4ed8}
+html[data-theme="light"] p,html[data-theme="light"] .muted,html[data-theme="light"] .hint,html[data-theme="light"] .description { color:#64748b; }
+html[data-theme="light"] .chip { background:#f1f5f9; color:#475569; border-color:#e2e8f0; }
+html[data-theme="light"] .chip.priority { background:#e0f2fe; color:#075985; }
+html[data-theme="light"] .chip.overdue { background:#fee2e2; color:#b91c1c; }
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea { background:#fff!important; color:#20283a!important; border-color:#cbd5e1!important; }
+.excuse-prompt { text-align:center; padding:16px; }
+.excuse-prompt p { margin:0; }
+.daily-excuse-open { display:block; width:100%; min-height:56px; margin-top:12px; padding:13px 20px; border:0; border-radius:12px; background:#DC3545; color:#fff; font:inherit; font-size:17px; font-weight:800; cursor:pointer; box-shadow:0 5px 14px #dc354533; }
+.daily-excuse-open:hover { background:#c82333; }
+.daily-excuse-modal textarea { width:100%; min-height:125px; resize:vertical; border:1px solid #cbd5e1; border-radius:10px; padding:12px; font:inherit; }
+.daily-excuse-modal label { display:block; margin-bottom:7px; font-weight:800; color:var(--text); }
+html[data-theme="dark"] .daily-excuse-modal label { color:#e5eaf2; }
+#daily-excuse-submit { background:#DC3545; color:#fff; }
+#daily-excuse-submit:hover:not(:disabled) { background:#c82333; }
+#daily-excuse-submit:disabled { opacity:.6; cursor:wait; }
+#daily-excuse-message { min-height:20px; margin:10px 0 0; font-size:13px; }
+#daily-excuse-message[data-state="success"] { color:#047857; }
+#daily-excuse-message[data-state="error"] { color:#b91c1c; }
+html[data-theme="dark"] #daily-excuse-message[data-state="success"] { color:#6ee7b7; }
+html[data-theme="dark"] #daily-excuse-message[data-state="error"] { color:#fca5a5; }
+
+  </style>
+
+  <script>
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem("ecpc-theme"); } catch (_) {}
+      const theme = saved === "light" || saved === "dark" ? saved : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+
+<body>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme" title="Switch color theme">◐ <span>Theme</span></button>
+
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="/favicon.svg?v=3" alt="ECPC logo">
+      <span>ECPC 2027</span>
+    </div>
+
+    <div class="top-actions">
+      <span id="header-name" class="muted" style="color:#d7dce6"></span>
+      <button id="refresh-activity-btn" type="button" title="تحديث نشاط أعضاء فريقك">↻ تحديث النشاط</button>
+      <span id="refresh-activity-status" class="muted" role="status" aria-live="polite" style="color:#d7dce6"></span>
+      <button id="logout-btn" type="button">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <div class="preview-banner" id="preview-banner" role="status">
+    <span>👁️ وضع معاينة لوحة المتدرب</span>
+    <span>بيانات تجريبية — التغييرات والإجراءات غير مفعّلة</span>
+  </div>
+
+  <main>
+    <div id="loading" class="message">
+      <h2>جاري تحميل بياناتك...</h2>
+      <p>بنراجع صلاحيات الدخول وبنحمّل مهامك.</p>
+    </div>
+
+    <div id="error" class="message hidden">
+      <h2 id="error-title">تعذر تحميل البيانات</h2>
+      <p id="error-text"></p>
+      <button id="retry-btn" type="button" style="margin-top:18px;background:#1A2238;color:white;border:0;padding:10px 18px;border-radius:9px">
+        إعادة المحاولة
+      </button>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <nav class="dashboard-nav" aria-label="أقسام لوحة المتدرب" role="tablist">
+        <div class="dashboard-nav-heading">القائمة الرئيسية</div>
+        <button class="dashboard-nav-item active" type="button" role="tab" aria-selected="true" data-dashboard-view="activity"><span aria-hidden="true">⌂</span><span>نظرة عامة</span></button>
+        <button class="dashboard-nav-item" type="button" role="tab" aria-selected="false" data-dashboard-view="tasks"><span aria-hidden="true">✓</span><span>مهامي</span></button>
+        <button class="dashboard-nav-item" type="button" role="tab" aria-selected="false" data-dashboard-view="team-tasks"><span aria-hidden="true">👥</span><span>مهام الفريق</span></button>
+        <button class="dashboard-nav-item" type="button" role="tab" aria-selected="false" data-dashboard-view="archive"><span aria-hidden="true">▤</span><span>الأرشيف</span></button>
+        <button class="dashboard-nav-item" type="button" role="tab" aria-selected="false" data-dashboard-view="excuse"><span aria-hidden="true">✎</span><span>تسجيل عذر</span></button>
+      </nav>
+      <div class="dashboard-content">
+      <section id="nudge-inbox" class="nudge-inbox" hidden aria-live="polite"></section>
+      <section class="welcome">
+        <div>
+          <h1>أهلًا، <span id="welcome-name">متدرب</span> 👋</h1>
+          <p>تابع تقدمك ومهامك الشخصية.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1"><a class="team-link" href="/widget-setup.html">إعداد Widget ↗</a><a class="team-link" href="/team.html">متابعة الفريق ←</a></div>
+      </section>
+
+      <section class="section dashboard-view-panel" data-dashboard-panel="activity">
+        <div class="section-heading">
+          <h2>نشاطك على Codeforces</h2>
+        </div>
+        <div class="stats">
+          <div class="stat-card">
+            <div class="label">Solved Today?</div>
+            <div class="number" id="activity-today" aria-label="حالة الحل اليوم">❌</div>
+            <div class="hint">هل أرسلت حلًا مقبولًا اليوم؟</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Streak</div>
+            <div class="number" id="activity-streak">0</div>
+            <div class="hint">أيام متتالية</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dashboard-view-panel" data-dashboard-panel="team-tasks" hidden>
+        <div class="section-heading">
+          <div>
+            <h2>مهام الفريق المشتركة</h2>
+            <span class="muted">مهام يتابع الفريق إنجازها بحالة مشتركة واحدة</span>
+          </div>
+        </div>
+        <div id="shared-tasks" class="task-list"></div>
+      </section>
+
+      <section class="section dashboard-view-panel" data-dashboard-panel="tasks" hidden>
+        <div class="section-heading">
+          <div>
+            <h2>مهامي</h2>
+            <span class="muted">المهام الفردية المسندة إليك</span>
+          </div>
+          <button id="add-task-btn" class="add-task-btn" type="button">+ إضافة مهمة</button>
+        </div>
+
+        <div class="panel">
+          <div class="tabs" id="task-tabs">
+            <button class="tab active" data-filter="all">كل المهام الحالية</button>
+            <button class="tab" data-filter="overdue">متأخرة</button>
+            <button class="tab" data-filter="upcoming">قادمة</button>
+          </div>
+
+          <div id="task-list" class="task-list"></div>
+        </div>
+      </section>
+
+      <section class="section dashboard-view-panel" data-dashboard-panel="archive" hidden>
+        <div class="section-heading">
+          <h2>أرشيف المهام</h2>
+          <span class="muted">راجع المهام المكتملة أو أعدها للمهام الحالية</span>
+        </div>
+        <div class="panel">
+          <div class="tabs" id="archive-tabs">
+            <button class="tab active" data-archive-filter="personal">مهامي المكتملة</button>
+            <button class="tab" data-archive-filter="shared">المهام المشتركة المكتملة</button>
+          </div>
+          <div id="archive-task-list" class="task-list"></div>
+        </div>
+      </section>
+
+      <section class="section excuse-section dashboard-view-panel" data-dashboard-panel="excuse" hidden>
+        <div class="section-heading">
+          <h2>تسجيل عذر اليوم</h2>
+          <span class="muted">لو لم تتمكن من الحل اليوم، يمكنك تسجيل عذرك.</span>
+        </div>
+        <div class="panel excuse-prompt">
+          <p>اضغط على الزر لتوضيح سبب عدم تمكنك من الحل اليوم.</p>
+        </div>
+        <button id="open-daily-excuse" class="daily-excuse-open" type="button">📝 تسجيل العذر</button>
+        <p id="daily-excuse-message" role="status" aria-live="polite"></p>
+      </section>
+
+      </div>
+
+      <div id="daily-excuse-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="daily-excuse-title">
+        <form id="daily-excuse-form" class="task-modal daily-excuse-modal">
+          <h2 id="daily-excuse-title">تسجيل العذر</h2>
+          <label for="daily-excuse-reason">اكتب سبب العذر</label>
+          <textarea id="daily-excuse-reason" maxlength="500" required placeholder="اكتب سبب عدم تمكنك من الحل اليوم..."></textarea>
+          <div id="daily-excuse-modal-message" class="task-form-message" role="status" aria-live="polite"></div>
+          <div class="task-form-actions">
+            <button id="daily-excuse-submit" class="task-submit" type="submit">إرسال العذر</button>
+            <button id="daily-excuse-cancel" class="task-cancel" type="button">إلغاء</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="task-modal" class="modal-overlay hidden">
+        <form id="task-form" class="task-modal">
+          <h2>إضافة مهمة فردية</h2>
+          <div class="task-form-field">
+            <label for="new-task-name">اسم المهمة</label>
+            <input id="new-task-name" type="text" maxlength="200" required placeholder="اكتب اسم المهمة">
+          </div>
+          <div class="task-form-field">
+            <label for="new-task-member">إسناد المهمة إلى</label>
+            <select id="new-task-member" required></select>
+          </div>
+          <div class="task-form-field">
+            <label for="new-task-deadline">الموعد النهائي</label>
+            <input id="new-task-deadline" type="date" required>
+          </div>
+          <div class="task-form-field">
+            <label for="new-task-url">رابط المهمة (اختياري)</label>
+            <input id="new-task-url" type="url" placeholder="https://example.com">
+          </div>
+          <div id="task-form-message" class="task-form-message"></div>
+          <div class="task-form-actions">
+            <button id="task-submit" class="task-submit" type="submit">إضافة المهمة</button>
+            <button id="task-cancel" class="task-cancel" type="button">إلغاء</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    ECPC 2027 · Team Progress Platform
+  </footer>
+
+<script>
+"use strict";
+
+const API = {
+  session: "/api/auth/session",
+  team: "/api/data/team",
+  logout: "/api/auth/logout",
+  createTask: "/api/tasks/create",
+  updateTask: "/api/tasks/update",
+  excuses: "/api/data/excuses",
+  refreshActivity: "/api/data/team"
+};
+
+function blockedPublicPreviewFetch() {
+  return Promise.reject(new Error("Public preview is offline and does not connect to an API."));
+}
+
+let currentData = null;
+let isPreviewMode = false;
+let currentFilter = "all";
+let currentArchiveFilter = "personal";
+
+const $ = (id) => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+  } catch (_) {}
+  return null;
+}
+
+function localToday() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function isOverdue(task) {
+  return Boolean(
+    !task.check &&
+    task.deadline &&
+    task.deadline.slice(0, 10) < localToday()
+  );
+}
+
+function formatDate(value) {
+  if (!value) return "بدون موعد";
+
+  const date = new Date(`${value.slice(0, 10)}T00:00:00`);
+
+  if (Number.isNaN(date.getTime())) return "تاريخ غير محدد";
+
+  return new Intl.DateTimeFormat("ar-EG", {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  }).format(date);
+}
+
+async function getJSON(url, options = {}) {
+  const response = await blockedPublicPreviewFetch(url, {
+    credentials: "same-origin",
+    cache: "no-store",
+    ...options
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (response.status === 401) {
+    window.location.replace("/login.html");
+    throw new Error("انتهت جلسة تسجيل الدخول.");
+  }
+
+  if (!response.ok) {
+    throw new Error(data.error || `Request failed (${response.status})`);
+  }
+
+  return data;
+}
+
+async function loadNudges() {
+  if (isPreviewMode || !window.currentUser?.member_id) return;
+  const container = $("nudge-inbox");
+  if (!container) return;
+  try {
+    const data = await getJSON("/api/data/team?action=nudges");
+    const items = Array.isArray(data.nudges) ? data.nudges : [];
+    if (!items.length) return;
+    container.innerHTML = [
+      '<div class="nudge-inbox-head"><div><strong>💪 وصلك تشجيع من زميلك</strong><span>زمايلك في الفريق فاكرينك — خدها دفعة وكمّل</span></div><button type="button" class="nudge-dismiss" id="dismiss-nudges">تمام، وصلت</button></div>',
+      '<div class="nudge-inbox-list">' + items.map(item => '<div class="nudge-notification"><strong>' + escapeHTML(item.from_name || "زميلك") + '</strong><span>بيقولك: ' + escapeHTML(item.message || "يلا شد حيلك 💪") + '</span></div>').join("") + '</div>'
+    ].join("");
+    container.hidden = false;
+    $("dismiss-nudges").addEventListener("click", async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        await Promise.all(items.map(item => getJSON("/api/data/team?action=read_nudge", {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({notification_id:item.id})
+        })));
+        container.hidden = true;
+      } catch (_) { button.disabled = false; button.textContent = "حاول تاني"; }
+    });
+  } catch (_) {
+    // Notifications are supplementary; a temporary inbox failure must not block dashboard loading.
+  }
+}
+function showError(title, message) {
+  $("loading").classList.add("hidden");
+  $("dashboard").classList.add("hidden");
+  $("error").classList.remove("hidden");
+
+  $("error-title").textContent = title;
+  $("error-text").textContent = message;
+}
+
+function showDashboard() {
+  $("loading").classList.add("hidden");
+  $("error").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+}
+
+function taskHTML(task, memberName = null, shared = false, ownerMemberId = null) {
+  const overdue = isOverdue(task);
+  const done = Boolean(task.check);
+
+  const category = Array.isArray(task.category)
+    ? task.category
+    : [];
+
+  const urls = Array.isArray(task.urls)
+    ? task.urls
+    : [];
+
+  const chips = [];
+
+  if (memberName) {
+    chips.push(`<span class="chip">${escapeHTML(memberName)}</span>`);
+  }
+
+  category.forEach(item => {
+    chips.push(`<span class="chip">${escapeHTML(item)}</span>`);
+  });
+
+  if (task.priority) {
+    chips.push(
+      `<span class="chip priority">${escapeHTML(task.priority)}</span>`
+    );
+  }
+
+  if (task.deadline) {
+    chips.push(
+      `<span class="chip ${overdue ? "overdue" : ""}">${overdue ? "متأخرة · " : "الموعد · "}${escapeHTML(formatDate(task.deadline))}</span>`
+    );
+  }
+
+  if (done) {
+    chips.push(`<span class="chip done">مكتملة</span>`);
+  }
+
+  const links = urls
+    .map(safeURL)
+    .filter(Boolean)
+    .map(url => `<a class="task-link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">فتح المادة أو الرابط ↗</a>`)
+    .join("<br>");
+
+  const canToggle = !isPreviewMode && (shared || ownerMemberId === window.currentUser?.member_id);
+  const toggleButton = canToggle
+    ? `<button type="button" class="task-toggle ${done ? "is-done" : ""}"
+         data-task-toggle data-task-id="${escapeHTML(task.id)}"
+         data-next-check="${done ? "false" : "true"}"
+         aria-label="${done ? "إعادة فتح المهمة" : "تحديد المهمة كمكتملة"}">
+         ${done ? "↶ استعادة" : "تحديد كمكتملة"}
+       </button>`
+    : `<div class="task-status ${done ? "status-done" : "status-open"}">${done ? "✓ تم" : "قيد التنفيذ"}</div>`;
+
+  return `
+    <article class="task ${shared ? "shared-task" : ""}">
+      <div class="task-main">
+        <div class="task-title">${escapeHTML(task.name || "مهمة بدون اسم")}</div>
+        <div class="task-meta">${chips.join("")}</div>
+        ${links}
+      </div>
+      ${toggleButton}
+    </article>
+  `;
+}
+
+function allIndividualTasks() {
+  return currentData.members.flatMap(member =>
+    (member.tasks || []).map(task => ({
+      task,
+      memberName: member.name,
+      memberId: member.id
+    }))
+  );
+}
+
+function ownTasks() {
+  const selfId = window.currentUser?.member_id;
+  const self = currentData.members.find(member => member.id === selfId);
+  return (self?.tasks || []).map(task => ({
+    task,
+    memberName: self.name,
+    memberId: self.id
+  }));
+}
+
+function renderActivity(self) {
+  const solved = Boolean(self.solved_today);
+  $("activity-today").textContent = solved ? "✅" : "❌";
+  $("activity-streak").textContent = Number(self.streak || 0);
+}
+
+function renderSharedTasks() {
+  const tasks = currentData.team_tasks.filter(task => !task.check);
+
+  $("shared-tasks").innerHTML = tasks.length
+    ? tasks.map(task => taskHTML(task, null, true)).join("")
+    : `<div class="empty">لا توجد مهام مشتركة غير مكتملة حاليًا.</div>`;
+}
+
+function renderTaskList() {
+  const tasks = ownTasks().filter(item => !item.task.check);
+  const filtered = tasks.filter(item => {
+    if (currentFilter === "overdue") return isOverdue(item.task);
+    if (currentFilter === "upcoming") {
+      return Boolean(item.task.deadline && item.task.deadline.slice(0, 10) >= localToday());
+    }
+    return true;
+  });
+
+  $("task-list").innerHTML = filtered.length
+    ? filtered.map(item => taskHTML(item.task, null, false, item.memberId)).join("")
+    : `<div class="empty">لا توجد مهام حالية في هذا التصنيف.</div>`;
+}
+
+function renderArchive() {
+  const personalTasks = allIndividualTasks().filter(item =>
+    item.memberId === window.currentUser?.member_id && item.task.check
+  );
+  const sharedTasks = currentData.team_tasks.filter(task => task.check);
+  const tasks = currentArchiveFilter === "shared"
+    ? sharedTasks.map(task => ({ task, shared: true }))
+    : personalTasks.map(item => ({ task: item.task, shared: false, memberName: item.memberName, memberId: item.memberId }));
+
+  $("archive-task-list").innerHTML = tasks.length
+    ? tasks.map(item => taskHTML(item.task, item.shared ? null : item.memberName, Boolean(item.shared), item.memberId || null)).join("")
+    : `<div class="empty">لا توجد مهام مكتملة في هذا الأرشيف حاليًا.</div>`;
+}
+
+function renderMembers() {
+  $("members-grid").innerHTML = currentData.members.map(member => {
+    const tasks = member.tasks || [];
+    const done = tasks.filter(task => task.check).length;
+    const overdue = tasks.filter(task => isOverdue(task)).length;
+
+    const activeTasks = tasks.filter(task => !task.check);
+    const taskItems = activeTasks.length
+      ? activeTasks.map(task => `
+          <div class="mini-task">
+            <span>${escapeHTML(task.name)}</span>
+            <span class="${isOverdue(task) ? "task-status" : "status-open"}">
+              ${isOverdue(task) ? "متأخرة" : "مفتوحة"}
+            </span>
+          </div>
+        `).join("")
+      : `<div class="empty">لا توجد مهام حالية.</div>`;
+
+    const profileURL = safeURL(member.cf_profile_url);
+
+    return `
+      <article class="member-card">
+        <div class="member-header">
+          <div>
+            <div class="member-name">${escapeHTML(member.name)}</div>
+            <div class="member-handle">${escapeHTML(member.handle || "")}</div>
+          </div>
+          <span class="chip">${escapeHTML(member.academic_year || "—")}</span>
+        </div>
+
+        <div class="member-summary">
+          <span>✓ ${done} مكتملة</span>
+          <span>◷ ${tasks.length - done} متبقية</span>
+          <span>⚠ ${overdue} متأخرة</span>
+          <span>🔥 ${Number(member.streak || 0)} يوم</span>
+        </div>
+
+        ${profileURL
+          ? `<a class="task-link" href="${escapeHTML(profileURL)}" target="_blank" rel="noopener noreferrer">Codeforces Profile ↗</a>`
+          : ""
+        }
+
+        <div class="member-tasks">
+          <h4>المهام الحالية (${activeTasks.length})</h4>
+          ${taskItems}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function render() {
+  const members = currentData.members || [];
+
+  if (!members.length) {
+    showError(
+      "بيانات الفريق غير مكتملة",
+      "لم يتم العثور على فريق أو أعضاء مرتبطين بحسابك. راجع بيانات Notion."
+    );
+    return;
+  }
+
+  const self = members.find(member =>
+    member.id === window.currentUser.member_id
+  );
+
+  if (!self) {
+    showError("تعذر تحديد حسابك", "حسابك غير موجود ضمن أعضاء الفريق المرتبطين بجلسة الدخول.");
+    return;
+  }
+
+  $("welcome-name").textContent = self.name || "متدرب";
+  $("header-name").textContent = self.name || "";
+
+  renderActivity(self);
+  renderSharedTasks();
+  renderTaskList();
+  renderArchive();
+
+  showDashboard();
+}
+
+function getPreviewData() {
+  const today = localToday();
+  const dateOffset = days => {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  };
+  return {
+    teams: [{ id: "preview-team", name: "فريق المعاينة" }],
+    members: [{
+      id: "preview-trainee-1",
+      name: "متدرب تجريبي",
+      handle: "demo_trainee",
+      academic_year: "الفرقة الثالثة",
+      cf_profile_url: "https://codeforces.com/profile/demo_trainee",
+      solved_today: true,
+      streak: 5,
+      tasks: [
+        { id: "preview-task-1", name: "حل 3 مسائل من مستوى 800", category: ["Problem Solving", "Codeforces"], priority: "High", deadline: dateOffset(1), urls: ["https://codeforces.com/problemset"], check: false },
+        { id: "preview-task-2", name: "مراجعة أساسيات Two Pointers", category: ["Study"], priority: "Medium", deadline: dateOffset(-2), urls: [], check: false },
+        { id: "preview-task-3", name: "حل مسائل Greedy", category: ["Practice"], priority: "Medium", deadline: dateOffset(-1), urls: ["https://codeforces.com/problemset"], check: true }
+      ]
+    }],
+    team_tasks: [
+      { id: "preview-shared-1", name: "المشاركة في الكونتست الأسبوعي", category: ["Contest"], priority: "High", deadline: dateOffset(2), urls: ["https://codeforces.com/contests"], check: false },
+      { id: "preview-shared-2", name: "مراجعة حلول الفريق السابقة", category: ["Teamwork"], priority: "Medium", deadline: dateOffset(-3), urls: [], check: true }
+    ]
+  };
+}
+
+async function loadDashboard() {
+  $("error").classList.add("hidden");
+  $("dashboard").classList.add("hidden");
+  $("loading").classList.remove("hidden");
+
+  // Public portfolio preview: initialize fictional data before any authentication/API request.
+  const wantsPreview = new URLSearchParams(window.location.search).get("preview") === "trainee";
+  if (wantsPreview) {
+    isPreviewMode = true;
+    document.body.classList.add("preview-mode");
+    window.currentUser = { role: "trainee", member_id: "preview-trainee-1", name: "متدرب تجريبي" };
+    currentData = getPreviewData();
+    $("header-name").textContent = "معاينة";
+    render();
+    return;
+  }
+
+  try {
+    const session = await getJSON(API.session);
+
+    if (!session.authenticated) {
+      window.location.replace("/login.html");
+      return;
+    }
+
+    if (session.user.role !== "trainee") {
+      window.location.replace("/login.html");
+      return;
+    }
+
+    window.currentUser = session.user;
+
+    const data = await getJSON(API.team);
+
+    if (!data.ok || data.role !== "trainee") {
+      throw new Error("تعذر التحقق من صلاحيات بيانات الفريق.");
+    }
+
+    currentData = {
+      teams: data.teams || [],
+      members: data.members || [],
+      team_tasks: data.team_tasks || []
+    };
+
+    render();
+    loadNudges();
+
+  } catch (error) {
+    if (error.message !== "انتهت جلسة تسجيل الدخول.") {
+      showError("تعذر تحميل لوحة التحكم", error.message);
+    }
+  }
+}
+
+document.querySelectorAll("[data-dashboard-view]").forEach(button => {
+  button.addEventListener("click", () => {
+    const view = button.dataset.dashboardView;
+    document.querySelectorAll("[data-dashboard-view]").forEach(item => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll("[data-dashboard-panel]").forEach(panel => {
+      panel.hidden = panel.dataset.dashboardPanel !== view;
+    });
+  });
+});
+
+$("task-tabs").addEventListener("click", event => {
+  const button = event.target.closest("[data-filter]");
+  if (!button) return;
+  currentFilter = button.dataset.filter;
+  $("task-tabs").querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle("active", tab === button);
+  });
+  renderTaskList();
+});
+
+$("archive-tabs").addEventListener("click", event => {
+  const button = event.target.closest("[data-archive-filter]");
+  if (!button) return;
+  currentArchiveFilter = button.dataset.archiveFilter;
+  $("archive-tabs").querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle("active", tab === button);
+  });
+  renderArchive();
+});
+
+function openTaskModal() {
+  if (isPreviewMode) return;
+  const select = $("new-task-member");
+  const members = currentData?.members || [];
+  select.innerHTML = members.map(member =>
+    `<option value="${escapeHTML(member.id)}">${escapeHTML(member.name)}</option>`
+  ).join("");
+  $("task-form").reset();
+  select.value = window.currentUser?.member_id || "";
+  $("task-form-message").textContent = "";
+  $("task-modal").classList.remove("hidden");
+}
+
+function closeTaskModal() {
+  $("task-modal").classList.add("hidden");
+  $("task-form").reset();
+  $("task-form-message").textContent = "";
+}
+
+$("add-task-btn").addEventListener("click", openTaskModal);
+$("task-cancel").addEventListener("click", closeTaskModal);
+$("task-modal").addEventListener("click", event => {
+  if (event.target === $("task-modal")) closeTaskModal();
+});
+
+$("task-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (isPreviewMode) return;
+  const submit = $("task-submit");
+  const message = $("task-form-message");
+  const payload = {
+    name: $("new-task-name").value.trim(),
+    member_id: $("new-task-member").value,
+    deadline: $("new-task-deadline").value,
+    url: $("new-task-url").value.trim() || null
+  };
+  if (!payload.name || !payload.member_id || !payload.deadline) {
+    message.textContent = "من فضلك أكمل البيانات المطلوبة.";
+    return;
+  }
+  submit.disabled = true;
+  submit.textContent = "جاري الإضافة...";
+  message.textContent = "";
+  try {
+    await getJSON(API.createTask, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    closeTaskModal();
+    await loadDashboard();
+    alert("تمت إضافة المهمة بنجاح.");
+  } catch (error) {
+    message.textContent = error.message || "تعذر إضافة المهمة.";
+  } finally {
+    submit.disabled = false;
+    submit.textContent = "إضافة المهمة";
+  }
+});
+
+document.addEventListener("click", async event => {
+  const button = event.target.closest("[data-task-toggle]");
+  if (isPreviewMode || !button || button.disabled) return;
+  const taskId = button.dataset.taskId;
+  const nextCheck = button.dataset.nextCheck === "true";
+  if (!taskId) return;
+  button.disabled = true;
+  try {
+    await getJSON(API.updateTask, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ task_id: taskId, check: nextCheck })
+    });
+    await loadDashboard();
+  } catch (error) {
+    alert(error.message || "تعذر تحديث حالة المهمة.");
+    button.disabled = false;
+  }
+});
+
+function openDailyExcuseModal() {
+  if (isPreviewMode) return;
+  $("daily-excuse-reason").value = "";
+  $("daily-excuse-modal-message").textContent = "";
+  $("daily-excuse-modal").classList.remove("hidden");
+  $("daily-excuse-reason").focus();
+}
+function closeDailyExcuseModal() {
+  $("daily-excuse-modal").classList.add("hidden");
+}
+$("open-daily-excuse").addEventListener("click", openDailyExcuseModal);
+$("daily-excuse-cancel").addEventListener("click", closeDailyExcuseModal);
+$("daily-excuse-modal").addEventListener("click", event => {
+  if (event.target === $("daily-excuse-modal")) closeDailyExcuseModal();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !$("daily-excuse-modal").classList.contains("hidden")) closeDailyExcuseModal();
+});
+$("daily-excuse-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (isPreviewMode) return;
+  const button = $("daily-excuse-submit");
+  const modalMessage = $("daily-excuse-modal-message");
+  const statusMessage = $("daily-excuse-message");
+  const reason = $("daily-excuse-reason").value.trim();
+  if (!reason) { modalMessage.textContent = "اكتب سبب العذر أولاً."; return; }
+  button.disabled = true;
+  button.textContent = "جاري الإرسال...";
+  modalMessage.textContent = "";
+  statusMessage.textContent = "";
+  try {
+    await getJSON(API.excuses, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reason })
+    });
+    closeDailyExcuseModal();
+    statusMessage.textContent = "تم تسجيل عذرك بنجاح.";
+    statusMessage.dataset.state = "success";
+  } catch (error) {
+    modalMessage.textContent = error.message || "تعذر تسجيل العذر.";
+    statusMessage.dataset.state = "error";
+  } finally {
+    button.disabled = false;
+    button.textContent = "إرسال العذر";
+  }
+});
+
+async function refreshTeamActivity() {
+  if (isPreviewMode) return;
+  const button = $("refresh-activity-btn"), status = $("refresh-activity-status");
+  const members = currentData?.members || [];
+  if (!members.length || button.disabled) return;
+  button.disabled = true;
+  let completed = 0, changed = 0, failed = 0;
+  try {
+    for (let i = 0; i < members.length; i++) {
+      status.textContent = `تحديث النشاط ${i + 1} من ${members.length}...`;
+      try {
+        const result = await getJSON(API.refreshActivity, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ member_id: members[i].id }) });
+        completed++; if (result.changed) changed++;
+        const member = currentData.members.find(item => item.id === result.member_id);
+        if (member) { member.solved_today = result.solved_today; member.streak = result.streak; }
+      } catch (_) { failed++; }
+      if (i < members.length - 1) await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+    render();
+    status.textContent = `اكتمل التحديث: ${completed} عضو، ${changed} تغيير، ${failed} تعذر تحديثهم.`;
+  } finally { button.disabled = false; }
+}
+$("refresh-activity-btn").addEventListener("click", refreshTeamActivity);
+
+$("retry-btn").addEventListener("click", loadDashboard);
+
+$("logout-btn").addEventListener("click", async () => {
+  if (isPreviewMode) return;
+  const button = $("logout-btn");
+  button.disabled = true;
+
+  try {
+    await getJSON(API.logout, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: "{}"
+    });
+
+    window.location.replace("/login.html");
+
+  } catch (_) {
+    button.disabled = false;
+    alert("تعذر تسجيل الخروج. حاول مرة أخرى.");
+  }
+});
+
+loadDashboard();
+</script>
+
+
+  <script>
+    (() => {
+      const button = document.getElementById("theme-toggle");
+      if (!button) return;
+      const logout = document.getElementById("logout-btn");
+      const container = logout && logout.parentElement;
+      if (container && (container.classList.contains("top-actions") || container.classList.contains("actions") || container.classList.contains("top-bar"))) {
+        container.insertBefore(button, logout);
+      }
+      const apply = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        button.innerHTML = theme === "dark" ? "☀️ <span>Light</span>" : "🌙 <span>Dark</span>";
+        button.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+        button.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      };
+      apply(document.documentElement.dataset.theme || "light");
+      button.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("ecpc-theme", next); } catch (_) {}
+        apply(next);
+      });
+    })();
+  </script>
+</body>
+</html>
