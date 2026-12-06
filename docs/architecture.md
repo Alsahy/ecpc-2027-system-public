@@ -81,7 +81,7 @@ The production coach dashboard provides a consolidated view across teams and mem
 - Review of queued progress digests, with approve/send or skip actions.
 - Shareable team/member progress summaries through communication links.
 
-The coach page itself remains in the private production repository. It is deliberately not copied into this public snapshot because the original page is part of the authenticated private application. A separate coach preview should use fictional data and a dedicated preview-only implementation.
+The original coach page remains in the private production repository. This public snapshot contains a separate `coach-preview.html` implementation that recreates selected monitoring and review workflows with fictional data. Search, filters, task checkboxes, nudge feedback, digest review, and excuse filters operate locally in the browser only. They do not send requests, dispatch notifications, or update production records.
 
 ## 5. Public portfolio snapshot
 
@@ -92,6 +92,7 @@ This repository is a curated, static portfolio representation—not a deployable
 | `index.html` | Project landing page and guided overview |
 | `demo.html?preview=trainee` | Trainee interface preview with fictional data |
 | `team.html?preview=design` | Team interface preview with fictional data |
+| `coach-preview.html` | Coach interface preview with fictional data and local-only interactions |
 | `README.md` | Project summary and local preview instructions |
 | `SECURITY.md` | Public repository security scope |
 
@@ -118,5 +119,6 @@ Open:
 - `http://localhost:8000/index.html`
 - `http://localhost:8000/demo.html?preview=trainee`
 - `http://localhost:8000/team.html?preview=design`
+- `http://localhost:8000/coach-preview.html`
 
 The pages are static previews. They do not require Google OAuth, Notion access, Redis, Telegram, or a running API server.
