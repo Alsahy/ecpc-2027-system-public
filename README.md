@@ -1,40 +1,49 @@
-# ECPC 2027 — Team Progress Platform
+# ECPC 2027 — Training Coordination Platform
 
-A training coordination platform for competitive programming teams. It helps trainees and coaches organize practice, track progress, and keep shared team work visible.
+A role-based training coordination platform for competitive programming teams. It helps trainees organize practice, teams coordinate shared work, and coaches monitor progress and follow-up.
 
-## What the platform is designed to support
+## Project overview
 
-- Individual tasks assigned to a trainee and shared team tasks with one completion state.
-- Trainee and team dashboards for tracking practice.
-- Codeforces contest and problem references.
-- Team resources and pinned links.
-- A responsive trainee experience and coach-oriented workflows.
+Start with the [project landing page](./index.html) for a guided introduction to the product, its role-based workflows, architecture, and available previews.
 
-## Public previews
+## Core capabilities
 
-This repository is a curated portfolio snapshot. The demo pages use fictional sample data and are intended for interface review only.
+- Individual trainee tasks with categories, priorities, deadlines, references, and completion state.
+- Shared team tasks with one common completion state.
+- Trainee, team, and coach dashboards.
+- Codeforces activity indicators and progress follow-up.
+- Team resource links.
+- Excuse records and coach review.
+- Encouragement nudges and coach-reviewed progress digests.
 
-- Trainee dashboard: open [demo.html](./demo.html) with `?preview=trainee`.
-- Team page: open [team.html](./team.html) with `?preview=design`.
+## Public interactive previews
 
-The preview pages are read-only and must not connect to the production service.
+This repository is a curated portfolio snapshot. Preview pages use fictional sample data and are intended for interface review only.
 
-## Architecture at a glance
+- [Trainee dashboard](./demo.html?preview=trainee)
+- [Team workspace](./team.html?preview=design)
 
-The private production system integrates browser interfaces with a Python API and external services for identity, data storage, team records, and notifications. Those operational integrations are intentionally not included in this public repository.
+The production system includes a coach dashboard, but the original authenticated coach page is intentionally kept in the private repository. The public landing page explains its capabilities; a dedicated fictional-data preview can be added separately.
+
+## Architecture and documentation
+
+- [System architecture overview](./docs/architecture.md)
+- [Security scope](./SECURITY.md)
+
+The live application uses role-aware authentication, Python API handlers, Notion for structured training records, Redis for session/transient state, Codeforces activity data, and scheduled automation/notification workflows. See the architecture document for the conceptual flow and repository boundaries.
 
 ## Repository boundaries
 
 | Repository | Purpose |
 | --- | --- |
-| Private `ecpc-2027-system` | Source of truth for the live system and its operational code |
-| Public `ecpc-2027-system-public` | Curated, sanitized portfolio snapshot and offline UI previews |
+| Private `ecpc-2027-system` | Source of truth for the live system and operational code |
+| Public `ecpc-2027-system-public` | Curated portfolio snapshot, static previews, and public documentation |
 
-This public repository does not contain production credentials, private database identifiers, trainee records, notification state, scheduled automation, or deployment configuration. It is not a deployable copy of the production platform.
+This public repository is not a deployable copy of production. It does not contain production credentials, private database identifiers, trainee records, notification state, scheduled automation, or deployment configuration. Do not connect it to the production deployment.
 
-## Run the previews locally
+## Run locally
 
-Use Python's built-in static server from the repository root:
+From the repository root:
 
 ```bash
 python3 -m http.server 8000
@@ -42,6 +51,7 @@ python3 -m http.server 8000
 
 Then open:
 
+- `http://localhost:8000/index.html`
 - `http://localhost:8000/demo.html?preview=trainee`
 - `http://localhost:8000/team.html?preview=design`
 
