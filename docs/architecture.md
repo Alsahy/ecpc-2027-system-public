@@ -74,7 +74,7 @@ The production coach dashboard provides a consolidated view across teams and mem
 
 - Team and member summary indicators.
 - Search and filters for trainees, activity status, and overdue work.
-- Individual and shared task visibility, including completion updates.
+- Individual task visibility and completion updates.
 - Codeforces activity refresh across members.
 - Coach-to-trainee encouragement nudges.
 - Excuse review with date-range and member filtering.
