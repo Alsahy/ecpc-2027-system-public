@@ -786,8 +786,8 @@ const excuses=[
 ];
 let activeFilter="all";
 let digests=[
- {id:"d01",member_name:"Trainee Beta",team_name:"Orion Lab",status:"pending",events:["لم تحل اليوم","مهمة متأخرة"],message:"ملخص المتابعة — Mariam\nلم يتم تسجيل حل على Codeforces اليوم.\nهناك مهمة متأخرة: مراجعة Graph Traversal.\nنقترح التواصل معها للاطمئنان وتحديد ما تحتاجه."},
- {id:"d02",member_name:"Trainee Delta",team_name:"Vertex Crew",status:"pending",events:["مهمتان متبقيتان"],message:"ملخص المتابعة — Nada\nما زالت هناك مهام مفتوحة، إحداها تجاوزت الموعد المحدد.\nيفضل مراجعة ضغط المهام معها."}
+ {id:"d01",member_name:"Trainee Beta",team_name:"Orion Lab",status:"pending",events:["لم تحل اليوم","مهمة متأخرة"],message:"ملخص المتابعة — Trainee Beta\nلم يتم تسجيل حل على Codeforces اليوم.\nهناك مهمة متأخرة: مراجعة Graph Traversal.\nنقترح التواصل مع المتدربة للاطمئنان وتحديد ما تحتاجه."},
+ {id:"d02",member_name:"Trainee Delta",team_name:"Vertex Crew",status:"pending",events:["مهمتان متبقيتان"],message:"ملخص المتابعة — Trainee Delta\nما زالت هناك مهام مفتوحة، إحداها تجاوزت الموعد المحدد.\nيفضل مراجعة ضغط المهام مع المتدربة."}
 ];
 function escapeHTML(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")}
 function getPending(m){return m.tasks.filter(t=>!t.check&&t.deadline).map(t=>({...t,isOverdue:t.deadline<dateOffset(0)})).sort((a,b)=>a.deadline.localeCompare(b.deadline))}
