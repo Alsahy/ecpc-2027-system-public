@@ -759,30 +759,26 @@ const $=id=>document.getElementById(id);
 const today=new Date();today.setHours(0,0,0,0);
 const dateOffset=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const sampleTeams=[
- {name:"Ba7r",plan:"ECPC Preparation",members:[
-  {id:"m01",name:"Omar Adel",handle:"OmarDemo01",solved_today:true,streak:8,tasks:[
+ {name:"Orion Lab",plan:"ECPC Preparation",members:[
+  {id:"m01",name:"Trainee Alpha",handle:"demo_alpha_01",solved_today:true,streak:8,tasks:[
    {id:"t01",name:"حل مسائل Two Pointers",category:"Problem Solving",priority:"Important",deadline:dateOffset(1),check:false,urls:["https://codeforces.com/problemset"]},
    {id:"t02",name:"مراجعة Binary Search",category:"Algorithms",priority:"Maybe Useful",deadline:dateOffset(-2),check:false,urls:[]},
    {id:"t03",name:"حل Contest تدريبي",category:"Contest",priority:"Urgent",deadline:dateOffset(-1),check:true,urls:[]}]},
-  {id:"m02",name:"Mariam Hassan",handle:"MariamDemo02",solved_today:false,streak:3,tasks:[
+  {id:"m02",name:"Trainee Beta",handle:"demo_beta_02",solved_today:false,streak:3,tasks:[
    {id:"t04",name:"مراجعة Graph Traversal",category:"Graphs",priority:"Urgent",deadline:dateOffset(-1),check:false,urls:[]},
    {id:"t05",name:"حل 5 مسائل Implementation",category:"Practice",priority:"Important",deadline:dateOffset(3),check:false,urls:[]}]},
-  {id:"m03",name:"Youssef Samir",handle:"YoussefDemo03",solved_today:true,streak:12,tasks:[
+  {id:"m03",name:"Trainee Gamma",handle:"demo_gamma_03",solved_today:true,streak:12,tasks:[
    {id:"t06",name:"مراجعة Dynamic Programming",category:"DP",priority:"Maybe Useful",deadline:dateOffset(4),check:false,urls:[]}]}
  ]},
- {name:"Samadony",plan:"Fundamentals Track",members:[
-  {id:"m04",name:"Nada Mahmoud",handle:"NadaDemo04",solved_today:false,streak:0,tasks:[
+ {name:"Vertex Crew",plan:"Fundamentals Track",members:[
+  {id:"m04",name:"Trainee Delta",handle:"demo_delta_04",solved_today:false,streak:0,tasks:[
    {id:"t07",name:"حل مسائل Greedy",category:"Greedy",priority:"Important",deadline:dateOffset(-3),check:false,urls:[]},
    {id:"t08",name:"مراجعة Sorting",category:"Basics",priority:"Maybe Useful",deadline:dateOffset(2),check:false,urls:[]}]},
-  {id:"m05",name:"Ali Mostafa",handle:"AliDemo05",solved_today:true,streak:5,tasks:[
+  {id:"m05",name:"Trainee Epsilon",handle:"demo_epsilon_05",solved_today:true,streak:5,tasks:[
    {id:"t09",name:"تدريب على Prefix Sum",category:"Arrays",priority:"Important",deadline:dateOffset(2),check:false,urls:[]}]}
  ]}
 ];
 const allMembers=sampleTeams.flatMap(t=>t.members.map(m=>({...m,team:t.name,plan:t.plan})));
-const allTeamTasks=[
- {id:"st01",name:"المشاركة في الكونتست الأسبوعي",category:"Contest",priority:"Urgent",deadline:dateOffset(2),check:false,urls:["https://codeforces.com/contests"]},
- {id:"st02",name:"مراجعة حلول الفريق السابقة",category:"Teamwork",priority:"Maybe Useful",deadline:dateOffset(-1),check:false,urls:[]}
-];
 const excuses=[
  {member_id:"m02",reason:"ظرف عائلي طارئ",date:dateOffset(-1)},
  {member_id:"m04",reason:"موعد طبي",date:dateOffset(-4)},
@@ -790,8 +786,8 @@ const excuses=[
 ];
 let activeFilter="all";
 let digests=[
- {id:"d01",member_name:"Mariam Hassan",team_name:"Ba7r",status:"pending",events:["لم تحل اليوم","مهمة متأخرة"],message:"ملخص المتابعة — Mariam\nلم يتم تسجيل حل على Codeforces اليوم.\nهناك مهمة متأخرة: مراجعة Graph Traversal.\nنقترح التواصل معها للاطمئنان وتحديد ما تحتاجه."},
- {id:"d02",member_name:"Nada Mahmoud",team_name:"Samadony",status:"pending",events:["مهمتان متبقيتان"],message:"ملخص المتابعة — Nada\nما زالت هناك مهام مفتوحة، إحداها تجاوزت الموعد المحدد.\nيفضل مراجعة ضغط المهام معها."}
+ {id:"d01",member_name:"Trainee Beta",team_name:"Orion Lab",status:"pending",events:["لم تحل اليوم","مهمة متأخرة"],message:"ملخص المتابعة — Mariam\nلم يتم تسجيل حل على Codeforces اليوم.\nهناك مهمة متأخرة: مراجعة Graph Traversal.\nنقترح التواصل معها للاطمئنان وتحديد ما تحتاجه."},
+ {id:"d02",member_name:"Trainee Delta",team_name:"Vertex Crew",status:"pending",events:["مهمتان متبقيتان"],message:"ملخص المتابعة — Nada\nما زالت هناك مهام مفتوحة، إحداها تجاوزت الموعد المحدد.\nيفضل مراجعة ضغط المهام معها."}
 ];
 function escapeHTML(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")}
 function getPending(m){return m.tasks.filter(t=>!t.check&&t.deadline).map(t=>({...t,isOverdue:t.deadline<dateOffset(0)})).sort((a,b)=>a.deadline.localeCompare(b.deadline))}
@@ -823,8 +819,7 @@ function renderGallery(){
   const overdue=t.members.reduce((n,m)=>n+getPending(m).filter(x=>x.isOverdue).length,0);
   return '<section class="team-card"><div class="team-header"><div class="team-title-wrap"><h2 class="team-name">'+escapeHTML(t.name)+'</h2><span class="plan-badge">'+escapeHTML(t.plan)+'</span></div><div class="team-stats"><span class="team-stat-chip '+(solved===t.members.length?"ok":"")+'">حل اليوم: '+solved+' / '+t.members.length+'</span><span class="team-stat-chip '+(overdue?"warn":"")+'">متأخرات: '+overdue+'</span></div></div><div class="members-grid">'+t.members.map(renderMember).join("")+'</div></section>';
  }).join("");
- const shared='<section class="team-card"><div class="team-header"><h2 class="team-name">المهام المشتركة</h2><span class="team-stat-chip">'+allTeamTasks.filter(t=>!t.check).length+' مفتوحة</span></div><div class="members-grid"><article class="member-card"><div class="tasks-box">'+allTeamTasks.map(renderTask).join("")+'</div></article></div></section>';
- $("gallery").innerHTML=(html||'<div class="state-box">لا توجد نتائج مطابقة للبحث أو الفلتر الحالي.</div>')+shared;
+ $("gallery").innerHTML=html||'<div class="state-box">لا توجد نتائج مطابقة للبحث أو الفلتر الحالي.</div>';
 }
 function renderDigests(){
  $("digest-review-list").innerHTML=digests.map(d=>{
@@ -848,7 +843,7 @@ function refreshActivity(){
 }
 $("search-input").addEventListener("input",renderGallery);
 document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderGallery()}));
-$("gallery").addEventListener("change",e=>{const cb=e.target.closest("[data-task]");if(!cb)return;const task=[...allMembers.flatMap(m=>m.tasks),...allTeamTasks].find(t=>t.id===cb.dataset.task);if(task)task.check=cb.checked;renderSummary();renderGallery()});
+$("gallery").addEventListener("change",e=>{const cb=e.target.closest("[data-task]");if(!cb)return;const task=allMembers.flatMap(m=>m.tasks).find(t=>t.id===cb.dataset.task);if(task)task.check=cb.checked;renderSummary();renderGallery()});
 $("gallery").addEventListener("click",e=>{const b=e.target.closest("[data-nudge]");if(!b)return;b.disabled=true;b.textContent="✓ نكزة تجريبية";b.classList.add("is-sent");$("last-updated-bar").textContent="تمت محاكاة إرسال تشجيع — لم يتم إرسال إشعار فعلي"});
 $("digest-review-list").addEventListener("click",e=>{const b=e.target.closest("[data-digest]");if(!b)return;const d=digests.find(x=>x.id===b.dataset.digest);if(!d)return;d.status=b.dataset.action==="approve"?"approved":"skipped";renderDigests()});
 $("refresh-activity-btn").addEventListener("click",refreshActivity);
